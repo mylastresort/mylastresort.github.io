@@ -43,7 +43,9 @@ jobs:
       - name: Verify resume layout
         # Guards the one-page layout: page count, margins, and the rule that no
         # prose line may end with fewer than four words (orphan fragments).
-        run: python3 scripts/check-resume.py public/resume.pdf
+        run: |
+          python3 scripts/check-resume.py public/resume.pdf
+          python3 scripts/check-resume.py public/resume-fr.pdf
       - name: Build
         run: npm run build
       - name: Upload artifact
