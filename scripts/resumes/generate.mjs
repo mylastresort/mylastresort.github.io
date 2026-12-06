@@ -1,5 +1,5 @@
 // Generates one LaTeX resume per role from src/resumes/_base.tex + src/data/roles.json
-// + validated DONE projects from src/data/projects.md.
+// + validated DONE projects from src/data/projects.md + validated awards from src/data/awards.md.
 //
 // Injection rules (see AGENTS.md "Resume-per-role state"):
 //   - status: validated AND done: true AND kind: project AND role score >= 7
@@ -8,12 +8,14 @@
 // Per-role changes: headline, Professional Summary, pdfsubject/pdfkeywords,
 // and the Projects section (only when >= 1 project qualifies). Everything else
 // stays identical to the base resume — never fabricated, only emphasized.
+// Awards: only validated entries are emitted; section omitted when none.
 import fs from "fs";
 import path from "path";
-import { parseProjects } from "./lib.mjs";
+import { parseProjects, parseAwards } from "./lib.mjs";
 
 const roles = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src", "data", "roles.json"), "utf-8")).roles;
 const projects = parseProjects();
+const awards = parseAwards().filter((a) => a.status === "validated");
 const base = fs.readFileSync(path.join(process.cwd(), "src", "resumes", "_base.tex"), "utf-8");
 
 const esc = (s) => {
@@ -33,6 +35,20 @@ const esc = (s) => {
 const nameLineRe = /(  \{\\LARGE\\bfseries\\color\{accent\} Samy Tamim\}\\\\\[1\.5pt\]\n)(  \{\\small [^\n]*\}\\\\\[1\.5pt\]\n)?/;
 const summaryRe = /(\\section\{Professional Summary\}\n)[\s\S]*?(?=% ── Work Experience|\\section\{Work Experience\})/;
 const projectsRe = /(\\section\{Projects\}\n)[\s\S]*?(\\section\{Technical Skills\})/;
+// Matches either the section form or the compact inline form.
+const awardsRe = /(% ── Certifications ─[^\n]*\n[\s\S]*?(?=% ── (?:Projects|Projets)|\\section\{(?:Projects|Projets|Technical Skills|Compétences)\}|\\end\{document\})|(?:\\vspace\{0\.18em\}\n)?\\noindent\{\\footnotesize \\textbf\{Certification[^}]*:\}[\s\S]*?(?=% ── (?:Projects|Projets)|\\section\{(?:Projects|Projets)\}|\\end\{document\}))/;
+
+function awardEntry(a) {
+  const name = a.link ? `\\href{${a.link}}{\\textbf{${esc(a.name)}}}` : `\\textbf{${esc(a.name)}}`;
+  const issuer = a.issuer ? `\\enspace|\\enspace ${esc(a.issuer)}` : "";
+  return `\\noindent{\\footnotesize ${name}${issuer} \\hfill \\textbf{${esc(a.date)}}}`;
+}
+
+function awardsSection() {
+  if (awards.length === 0) return "";
+  const body = awards.map(awardEntry).join("\n\n\\vspace{0.05em}\n\n");
+  return `% ── Certifications ───────────────────────────────────────────────────────────\n\\section{Certifications}\n${body}\n\n`;
+}
 
 function projectEntry(p) {
   const bullets = p.bullets.map((b) => `  \\item ${esc(b)}`).join("\n");
@@ -59,6 +75,14 @@ for (const role of roles) {
   tex = tex.replace(summaryRe, (m, head) => `${head}${esc(role.summary)}\n\n`);
   tex = tex.replace(/pdfsubject=\{[^}]*\}/, `pdfsubject={${role.name}}`);
   tex = tex.replace(/pdfkeywords=\{[^}]*\}/, `pdfkeywords={${role.keywords}}`);
+
+  // Awards/certifications: data-driven from src/data/awards.md (validated only).
+  const aSec = awardsSection();
+  if (awardsRe.test(tex)) {
+    tex = tex.replace(awardsRe, aSec);
+  } else if (aSec) {
+    tex = tex.replace(/(% ── Projects ─|% ── Projets ─|\\section\{Projects\}|\\section\{Projets\})/, `${aSec}$1`);
+  }
 
   const validated = projects
     .filter((p) => p.kind === "project" && p.status === "validated" && p.done === true && (p.scores[role.slug] ?? 0) >= 7)

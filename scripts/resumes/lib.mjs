@@ -49,3 +49,29 @@ export function parseProjects() {
   }
   return projects;
 }
+
+export function parseAwards() {
+  const file = path.join(process.cwd(), "src", "data", "awards.md");
+  if (!fs.existsSync(file)) return [];
+  const raw = fs.readFileSync(file, "utf-8");
+  const blocks = raw.split(/^## /m).slice(1);
+  const awards = [];
+  for (const block of blocks) {
+    const name = block.slice(0, block.indexOf("\n")).trim();
+    if (name.startsWith("<")) continue; // template placeholder
+    const field = (key) => {
+      const m = block.match(new RegExp(`^- ${key}: (.*)$`, "m"));
+      return m ? m[1].trim() : "";
+    };
+    awards.push({
+      name,
+      status: field("status") === "validated" ? "validated" : "pending",
+      kind: field("kind") || "award",
+      link: field("link"),
+      date: field("date"),
+      issuer: field("issuer"),
+      summary: field("summary"),
+    });
+  }
+  return awards;
+}
