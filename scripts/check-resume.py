@@ -33,11 +33,13 @@ MARGIN_TOLERANCE = 2.5
 STRUCTURAL_LINES = {
     "Samy Tamim",
     "AI Data Architect",
+    "Software Engineer",
     "Professional Summary",
     "Experience",
     "Work Experience",
     "Projects",
     "Education",
+    "Certifications",
     "Technical Skills",
     "Specialization: Data Architecture",
     # French version (resume/resume-fr.tex) structural lines.
@@ -52,6 +54,11 @@ STRUCTURAL_LINES = {
 # (e.g. "42 Paris        2027"). These are labels too, so the word-count rule
 # does not apply; a gap this wide never occurs inside justified prose.
 HEADER_GAP = 40.0
+
+
+def is_structural_line(label):
+    """True for labels/headings that are not prose and may be short."""
+    return label in STRUCTURAL_LINES
 
 
 def is_header_line(words):
@@ -128,7 +135,7 @@ def main():
     for index, words in enumerate(pages):
         for line in cluster_lines(words):
             label = line["text"]
-            if label in STRUCTURAL_LINES:
+            if is_structural_line(label):
                 continue
             if not is_header_line(line["words"]) and len(label.split()) < MIN_WORDS:
                 failures.append(
