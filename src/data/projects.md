@@ -397,8 +397,8 @@
 ## Music Room
 
 - status: validated
-- done: false
-- link:
+- done: true
+- link: https://music-room.samytamim.com/
 - date:
 - stack: Mobile, REST/JSON API, OAuth, Docker
 - summary: Mobile-first collaborative music platform with a server and REST API supporting track voting, control delegation, and real-time multi-user playlist editing.

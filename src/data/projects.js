@@ -60,6 +60,6 @@ export const projects = [
     url: 'https://music-room.samytamim.com/',
     preview: '/projects/music-room.png',
     description: 'Shared listening room.',
-    status: 'coming-soon',
+    status: 'live',
   },
 ]
