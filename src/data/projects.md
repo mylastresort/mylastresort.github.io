@@ -398,15 +398,14 @@
 
 - status: validated
 - done: true
+- kind: project
 - link: https://music-room.samytamim.com/
-- date:
-- stack: Mobile, REST/JSON API, OAuth, Docker
-- summary: Mobile-first collaborative music platform with a server and REST API supporting track voting, control delegation, and real-time multi-user playlist editing.
+- date: Dec 2026
+- stack: TypeScript, NestJS, React Native, PostgreSQL, WebSockets, Docker, k6
+- summary: Real-time collaborative music platform for web and mobile with live voting, shared playlists, and offline sync.
 - bullets:
-  - Built a back-end reference server with a documented REST/JSON API and social-network authentication.
-  - Implemented live music track voting with public/private visibility and license-based access rules.
-  - Delivered real-time multi-user playlist editing handling concurrency and competition conflicts.
-  - Hardened the API with anti-bruteforce and session protection, benchmarking simultaneous user capacity.
+  - Co-developed a real-time collaborative music platform for web/mobile: live voting, shared playlists, offline sync; OAuth2, JWT, rate limiting, Docker, CI/CD, Prometheus, Grafana.
+  - 1,600 req/s (0 failures / 24k+ requests, 100 users); 20 concurrent editors, live playlist editing at <100 ms p95, no lost edits.
 - scores:
   - ai-engineer: 1
   - ml-engineer: 4
