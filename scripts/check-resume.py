@@ -44,6 +44,7 @@ STRUCTURAL_LINES = {
     "Specialization: Data Architecture",
     # French version (resume/resume-fr.tex) structural lines.
     "Architecte Données IA",
+    "Développeur Logiciel",
     "Résumé professionnel",
     "Expérience professionnelle",
     "Projets",
