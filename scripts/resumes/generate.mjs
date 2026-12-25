@@ -46,7 +46,7 @@ function awardEntry(a) {
 
 function awardsSection() {
   if (awards.length === 0) return "";
-  const body = awards.map(awardEntry).join("\n\n\\vspace{0.05em}\n\n");
+  const body = awards.map(awardEntry).join("\\\\[1pt]\n");
   return `% ── Certifications ───────────────────────────────────────────────────────────\n\\section{Certifications}\n${body}\n\n`;
 }
 

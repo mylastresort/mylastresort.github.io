@@ -12,6 +12,15 @@
 > Rendering rule (per resume-section-builder: "additional sections add value, not filler"):
 > the certification line is emitted only when at least one entry is `validated` — never shipped empty.
 
+## Implement Load Balancing on Compute Engine Skill Badge
+
+- status: validated
+- kind: certification
+- link: https://www.credly.com/badges/b0107895-6e00-49a9-bd79-4754a5b414df/public_url
+- date: Dec 2026
+- issuer: Google Cloud
+- summary: Earned Google Cloud skill badge for implementing load balancing on Compute Engine, covering Compute Engine VMs, GKE, networking, and HTTP load balancers.
+
 ## Prompt Design in Vertex AI Skill Badge
 
 - status: validated
