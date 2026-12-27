@@ -139,34 +139,32 @@ Computer vision specialist applying image intelligence to real-world domains: pl
 
 % ── Projects ─────────────────────────────────────────────────────────────────
 \section{Projects}
-
-\entry{\href{https://github.com/mylastresort/taskmaster}{Job Control System}}{Sep 2026}\\
-\subentry{Go, Async Job Orchestration}{}
+% Auto-generated from src/data/projects.md (validated + done, score >= 7)
+\entry{\href{https://github.com/mylastresort/Leaffliction}{Leaffliction}}{2026-12-07}\\
+\subentry{Python, plantCV, image-processing libraries}{}
 \begin{itemize}
-  \item Building a job orchestration system with an internal queue handling 1\,000+ async tasks/min and 15+ config options.
-  \item Implementing a worker pool with graceful shutdown, dead-letter queues, and automatic retries for fault tolerance.
-  \item Built the \skill{Go} client/server core with supervisor-style \skill{TOML} configuration, shipped via \skill{Docker Compose} with CI tests.
+  \item Built a distribution analyzer producing pie and bar charts per plant type and disease category.
+  \item Implemented six image augmentation techniques (flip, rotate, skew, shear, crop, distortion) to balance the dataset.
 \end{itemize}
 
-\vspace{0.20em}
+\vspace{0.40em}
 
-\entry{\href{https://github.com/mylastresort/multilayer-perceptron}{Multilayer Perceptron}}{Aug 2026}\\
-\subentry{Rust, Neural Networks, Backpropagation from Scratch}{}
+\entry{\href{https://github.com/mylastresort/total-perspective-vortex}{Total Perspective Vortex}}{2026-05-11}\\
+\subentry{Python, MNE, scikit-learn, NumPy, SciPy}{}
 \begin{itemize}
-  \item Built a configurable MLP with \skill{backpropagation} from scratch in \skill{Rust}, driven by \skill{YAML} training configs.
-  \item Implemented \skill{SGD} and \skill{Adam} optimizers, early stopping, and per-epoch metrics with learning-curve exports.
+  \item Parsed and visualized PhysioNet EEG data with MNE, filtering raw signals and extracting per-channel frequency power features.
+  \item Implemented a CSP-style dimensionality reduction algorithm integrated as a scikit-learn transformer via BaseEstimator and TransformerMixin.
 \end{itemize}
 
-\vspace{0.28em}
+\vspace{0.40em}
 
-\entry{\href{https://github.com/mylastresort/music-room}{Music Room}}{Dec 2026}\\
-\subentry{TypeScript, NestJS, React Native, PostgreSQL, WebSockets, Docker, k6}{}
+\entry{\href{https://github.com/mylastresort/multilayer-perceptron}{Multilayer Perceptron}}{2026-08-08}\\
+\subentry{Rust, Neural Networks, Backpropagation, SGD, Adam}{}
 \begin{itemize}
-  \item Co-developed a real-time collaborative music platform for web/mobile: live voting, shared playlists, offline sync; \skill{OAuth2}, \skill{JWT}, rate limiting, \skill{Docker}, CI/CD, \skill{Prometheus}, \skill{Grafana}.
-  \item 1,600 req/s (0 failures / 24k+ requests, 100 users); 20 concurrent editors, live playlist editing at $<$100\,ms p95, no lost edits.
+  \item Built a configurable MLP with backpropagation from scratch in Rust, driven by YAML training configs.
+  \item Implemented SGD and Adam optimizers, early stopping, and per-epoch metrics with learning-curve exports.
 \end{itemize}
 
-% ── Technical Skills ─────────────────────────────────────────────────────────
 \section{Technical Skills}
 
 % The table inherits \small so its rows share the 9pt scale used by the other

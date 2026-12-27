@@ -14,6 +14,8 @@ import path from "path";
 import { parseProjects, parseAwards } from "./lib.mjs";
 
 const roles = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src", "data", "roles.json"), "utf-8")).roles;
+// Software Engineering is the general resume group (source: resume/resume.tex).
+const generalGroupSlug = "software-engineering";
 const projects = parseProjects();
 const awards = parseAwards().filter((a) => a.status === "validated");
 const base = fs.readFileSync(path.join(process.cwd(), "src", "resumes", "_base.tex"), "utf-8");
@@ -65,7 +67,9 @@ function projectEntry(p) {
   ].join("\n");
 }
 
-for (const role of roles) {
+const baseRoles = roles.filter((r) => r.slug !== generalGroupSlug);
+
+for (const role of baseRoles) {
   let tex = base;
 
   // Headline: render ONLY the first segment of the role headline (before the pipe).
@@ -99,4 +103,27 @@ for (const role of roles) {
   console.log(
     `src/resumes/${role.slug}.tex  (projects injected: ${validated.length ? validated.map((p) => p.slug).join(", ") : "none — done-gate kept base projects"})`,
   );
+}
+
+// Labels within a role group share the exact same resume content; only the
+// visible title line and PDF metadata title/subject change.
+for (const group of roles) {
+  const labels = group.labels || [];
+  for (const label of labels) {
+    if (group.slug === generalGroupSlug && label.slug === "software-engineer") continue; // uses resume.pdf
+    const baseTitle = group.headline ? group.headline.split("|")[0].trim() : "";
+    if (group.slug !== generalGroupSlug && label.slug === group.slug && label.title === baseTitle) continue;
+
+    const source = group.slug === generalGroupSlug
+      ? path.join(process.cwd(), "resume", "resume.tex")
+      : path.join(process.cwd(), "src", "resumes", `${group.slug}.tex`);
+    if (!fs.existsSync(source)) throw new Error(`Missing source for label ${label.slug}: ${source}`);
+
+    let tex = fs.readFileSync(source, "utf-8");
+    tex = tex.replace(nameLineRe, `$1  {\\small ${esc(label.title)}}\\\\[1.5pt]\n`);
+    tex = tex.replace(/pdftitle=\{[^}]*\}/, `pdftitle={Samy Tamim - ${esc(label.title)} Resume}`);
+    tex = tex.replace(/pdfsubject=\{[^}]*\}/, `pdfsubject={${esc(label.title)}}`);
+    fs.writeFileSync(path.join(process.cwd(), "src", "resumes", `${label.slug}.tex`), tex);
+    console.log(`src/resumes/${label.slug}.tex  (label "${label.title}", same content as ${group.slug})`);
+  }
 }

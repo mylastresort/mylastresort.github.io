@@ -1,60 +1,209 @@
 {
+  "categories": [
+    {
+      "slug": "engineering",
+      "label": "Engineering"
+    },
+    {
+      "slug": "data",
+      "label": "Data"
+    },
+    {
+      "slug": "research",
+      "label": "Research"
+    },
+    {
+      "slug": "architecture",
+      "label": "Solution Architecture"
+    }
+  ],
   "roles": [
+    {
+      "slug": "software-engineering",
+      "label": "Software Engineering",
+      "name": "Software Engineering",
+      "category": "engineering",
+      "headline": "Software Engineer | Backend & Distributed Systems",
+      "summary": "Software engineer building backend services and distributed systems: event-driven architectures, microservices, IoT platforms, and production APIs with CI/CD and observability.",
+      "keywords": "Software Engineer, Backend Developer, Distributed Systems, Microservices, Event-Driven Architecture, Kubernetes, Kafka, MQTT, Go, Python, Java, TypeScript, Digital Twin, Predictive Maintenance, AI Agents, MCP, LLM, CI/CD",
+      "labels": [
+        {
+          "slug": "software-engineer",
+          "title": "Software Engineer",
+          "files": {
+            "en": "/resume.pdf",
+            "fr": "/resume-fr.pdf"
+          }
+        },
+        {
+          "slug": "backend-developer",
+          "title": "Backend Developer",
+          "files": {
+            "en": "/resumes/backend-developer.pdf",
+            "fr": null
+          }
+        }
+      ]
+    },
     {
       "slug": "ai-engineer",
       "name": "AI Engineer & Generative AI Engineer",
       "headline": "AI Engineer | LLM Workflows, Agentic Systems & LLM Ops",
       "summary": "AI engineer specializing in applied generative AI: orchestrating complex LLM workflows, building multi-agent systems with tool calling, and running LLM Ops (evaluation, observability, guardrails). Hands-on with Google ADK multi-agent architectures, 98 MCP-exposed tools with guardrails, LiteLLM proxying, local Ollama serving, and trajectory-based evaluation.",
-      "keywords": "AI Engineer, Generative AI, LLM, LLM Ops, Agents, Multi-Agent Systems, Agentic Workflows, Google ADK, MCP, Tool Calling, LiteLLM, Ollama, Prompt Engineering, Guardrails, RAG, Vector Database, Model Evaluation, Trajectory Benchmarks, Streaming, Python, TypeScript"
+      "keywords": "AI Engineer, Generative AI, LLM, LLM Ops, Agents, Multi-Agent Systems, Agentic Workflows, Google ADK, MCP, Tool Calling, LiteLLM, Ollama, Prompt Engineering, Guardrails, RAG, Vector Database, Model Evaluation, Trajectory Benchmarks, Streaming, Python, TypeScript",
+      "label": "AI Engineer",
+      "category": "engineering",
+      "labels": [
+        {
+          "slug": "ai-engineer",
+          "title": "AI Engineer",
+          "files": {
+            "en": "/resumes/ai-engineer.pdf",
+            "fr": null
+          }
+        }
+      ]
     },
     {
       "slug": "ml-engineer",
       "name": "Machine Learning (ML) Engineer",
-      "headline": "ML Engineer | Production MLOps, Model Serving & Scalability",
+      "headline": "Machine Learning Engineer | Production MLOps, Model Serving & Scalability",
       "summary": "ML engineer focused on production-grade ML systems: building MLOps pipelines with Kubernetes, Docker, and automated training/eval loops, and ensuring models scale under heavy user load. Hands-on implementing neural networks from scratch (backpropagation, SGD, Adam), stateless Kafka-based inference microservices, and evaluation harnesses that gate model releases.",
-      "keywords": "ML Engineer, MLOps, Kubernetes, Docker, MLflow, Model Serving, Scaling, Training Pipelines, Backpropagation, SGD, Adam, Neural Networks, Kafka, Redis, Stateless Services, Python, Rust, Model Evaluation, CI/CD, Prometheus"
+      "keywords": "ML Engineer, MLOps, Kubernetes, Docker, MLflow, Model Serving, Scaling, Training Pipelines, Backpropagation, SGD, Adam, Neural Networks, Kafka, Redis, Stateless Services, Python, Rust, Model Evaluation, CI/CD, Prometheus",
+      "label": "ML Engineer",
+      "category": "engineering",
+      "labels": [
+        {
+          "slug": "ml-engineer",
+          "title": "Machine Learning Engineer",
+          "files": {
+            "en": "/resumes/ml-engineer.pdf",
+            "fr": null
+          }
+        },
+        {
+          "slug": "data-scientist",
+          "title": "Data Scientist",
+          "files": {
+            "en": "/resumes/data-scientist.pdf",
+            "fr": null
+          }
+        }
+      ]
     },
     {
       "slug": "ai-security",
       "name": "AI Security Engineer",
       "headline": "AI Security Engineer | Securing Agentic & LLM Systems",
       "summary": "AI security engineer dedicated to keeping automated systems safe: protecting proprietary data, closing prompt-injection and tool-abuse vulnerabilities, and enforcing compliance across LLM pipelines. Hands-on with hallucination guardrails for ~98 MCP-exposed tools, OAuth2/JWT flows, SPOF analysis for resilience, and OWASP Top 10 practices applied to AI systems.",
-      "keywords": "AI Security, Prompt Injection, LLM Security, Guardrails, Data Protection, Compliance, OWASP Top 10, OAuth2, JWT, Threat Modeling, SPOF, Resilience, MCP, Tool Abuse, Adversarial, Privacy, Automated Systems"
+      "keywords": "AI Security, Prompt Injection, LLM Security, Guardrails, Data Protection, Compliance, OWASP Top 10, OAuth2, JWT, Threat Modeling, SPOF, Resilience, MCP, Tool Abuse, Adversarial, Privacy, Automated Systems",
+      "label": "AI Security",
+      "category": "engineering",
+      "labels": [
+        {
+          "slug": "ai-security",
+          "title": "AI Security Engineer",
+          "files": {
+            "en": "/resumes/ai-security.pdf",
+            "fr": null
+          }
+        }
+      ]
     },
     {
       "slug": "data-engineer",
       "name": "Data Engineer",
       "headline": "Data Engineer | Automated Pipelines for Massive Data Loads",
       "summary": "Data engineer building automated pipelines that move massive volumes of data reliably: Kafka-based ingestion and streaming, stateless Python consumers, Redis caching, and query-optimized storage layers. Experienced ingesting high-frequency industrial sensor streams (MQTT) and optimizing relational schemas under real production dashboards.",
-      "keywords": "Data Engineer, Kafka, Spark, Snowflake, Pipelines, Streaming, ETL, ELT, MQTT, Telemetry, Ingestion, Redis, Caching, PostgreSQL, MySQL, SQL Tuning, Query Optimization, Statelessness, Batch Processing, Data Modeling"
+      "keywords": "Data Engineer, Kafka, Spark, Snowflake, Pipelines, Streaming, ETL, ELT, MQTT, Telemetry, Ingestion, Redis, Caching, PostgreSQL, MySQL, SQL Tuning, Query Optimization, Statelessness, Batch Processing, Data Modeling",
+      "label": "Data Engineer",
+      "category": "data",
+      "labels": [
+        {
+          "slug": "data-engineer",
+          "title": "Data Engineer",
+          "files": {
+            "en": "/resumes/data-engineer.pdf",
+            "fr": null
+          }
+        }
+      ]
     },
     {
       "slug": "ai-db-architect",
       "name": "AI Data Architect",
       "headline": "AI Data Architect | Vector, Semantic & Agent Infrastructure",
       "summary": "Architect designing the information backbone autonomous AI agents rely on: vector databases, semantic layers, and knowledge graphs for retrieval. Combines distributed-systems architecture expertise (event-driven design, digital twins, fault-tolerance analysis) with hands-on vector retrieval design for agentic systems.",
-      "keywords": "AI Data Architect, Database Architect, AI Infrastructure, Vector Database, Semantic Layer, Knowledge Graphs, RAG Architecture, Information Retrieval, Distributed Systems, System Design, Event-Driven Architecture, Microservices, Digital Twin, Scalability, Fault Tolerance, Pinecone, Embeddings, Schema Design"
+      "keywords": "AI Data Architect, Database Architect, AI Infrastructure, Vector Database, Semantic Layer, Knowledge Graphs, RAG Architecture, Information Retrieval, Distributed Systems, System Design, Event-Driven Architecture, Microservices, Digital Twin, Scalability, Fault Tolerance, Pinecone, Embeddings, Schema Design",
+      "label": "AI Data Architect",
+      "category": "architecture",
+      "labels": [
+        {
+          "slug": "ai-db-architect",
+          "title": "AI Data Architect",
+          "files": {
+            "en": "/resumes/ai-db-architect.pdf",
+            "fr": null
+          }
+        }
+      ]
     },
     {
       "slug": "computer-vision",
       "name": "Computer Vision Specialist",
       "headline": "Computer Vision Engineer | Image Classification, Perception & Spatial Computing",
       "summary": "Computer vision specialist applying image intelligence to real-world domains: plant-disease classification pipelines (dataset analysis, augmentation, feature extraction, above 90% accuracy), sensor-fusion trajectory tracking for autonomous systems, and EEG motor-imagery classification. Builds perception pipelines from first principles and validates them with rigorous accuracy metrics.",
-      "keywords": "Computer Vision, Image Classification, Data Augmentation, Image Transformation, Feature Extraction, OpenCV, plantCV, Medical Imaging, Healthcare AI, Autonomous Robotics, Spatial Computing, Sensor Fusion, Kalman Filter, EEG, Pattern Recognition, Python"
+      "keywords": "Computer Vision, Image Classification, Data Augmentation, Image Transformation, Feature Extraction, OpenCV, plantCV, Medical Imaging, Healthcare AI, Autonomous Robotics, Spatial Computing, Sensor Fusion, Kalman Filter, EEG, Pattern Recognition, Python",
+      "label": "Computer Vision",
+      "category": "engineering",
+      "labels": [
+        {
+          "slug": "computer-vision",
+          "title": "Computer Vision Engineer",
+          "files": {
+            "en": "/resumes/computer-vision.pdf",
+            "fr": null
+          }
+        }
+      ]
     },
     {
       "slug": "nlp",
       "name": "NLP Specialist",
       "headline": "NLP Engineer | Language Systems, Transformers & Applied LLMs",
       "summary": "NLP specialist building language systems end to end: tweet sentiment classification beating 0.832 accuracy with bag-of-words/TF-IDF and n-gram pipelines, BERT/RNN/LSTM intent classifiers for chatbots with fallback handling, and retrieval-augmented generation with BM25 re-ranking over vector indexes. Strong grounding in classical NLP (stemming, lemmatization, word2vec, cosine similarity) bridging into modern transformer and LLM workflows.",
-      "keywords": "NLP, Natural Language Processing, BERT, Transformers, RNN, LSTM, Sentiment Analysis, Intent Classification, TF-IDF, BM25, Word2Vec, Stemming, Lemmatization, N-grams, Cosine Similarity, RAG, Retrieval Augmented Generation, Embeddings, Chatbots, Language Models"
+      "keywords": "NLP, Natural Language Processing, BERT, Transformers, RNN, LSTM, Sentiment Analysis, Intent Classification, TF-IDF, BM25, Word2Vec, Stemming, Lemmatization, N-grams, Cosine Similarity, RAG, Retrieval Augmented Generation, Embeddings, Chatbots, Language Models",
+      "label": "NLP",
+      "category": "engineering",
+      "labels": [
+        {
+          "slug": "nlp",
+          "title": "NLP Engineer",
+          "files": {
+            "en": "/resumes/nlp.pdf",
+            "fr": null
+          }
+        }
+      ]
     },
     {
       "slug": "research-scientist",
       "name": "AI Research Scientist",
       "headline": "AI Research Scientist | Neural Architectures & Learning Systems",
       "summary": "Research-oriented engineer investigating neural architectures and learning dynamics from first principles: implementing multilayer perceptrons with backpropagation, SGD and Adam from scratch in Rust, studying optimizer behavior, early stopping, and learning-curve diagnostics. Strong foundation in distributed systems research methods — formulating hypotheses, designing experiments, and measuring trajectory-level agent behavior.",
-      "keywords": "Research Scientist, Neural Architectures, Backpropagation, Optimizers, SGD, Adam, Learning Dynamics, Experiment Design, Model Evaluation, Trajectory Benchmarks, Rust, Python, Scientific Method, Ablation, Learning Curves, Deep Learning"
+      "keywords": "Research Scientist, Neural Architectures, Backpropagation, Optimizers, SGD, Adam, Learning Dynamics, Experiment Design, Model Evaluation, Trajectory Benchmarks, Rust, Python, Scientific Method, Ablation, Learning Curves, Deep Learning",
+      "label": "AI Research Scientist",
+      "category": "research",
+      "labels": [
+        {
+          "slug": "research-scientist",
+          "title": "AI Research Scientist",
+          "files": {
+            "en": "/resumes/research-scientist.pdf",
+            "fr": null
+          }
+        }
+      ]
     }
   ]
 }

@@ -4,7 +4,7 @@
 > Format contract lives in `AGENTS.md` — keep entries in this exact shape.
 > Status: `validated` (proven, may appear on role resumes) or `pending` (not validated yet).
 > Scores: 0–10 per role. Rubric: 9–10 flagship, 7–8 strong supporting, 5–6 partial, 3–4 tangential, 0–1 none.
-> Role resume inclusion rule: validated projects with score ≥ 7 are auto-injected into that role's resume.
+> Role resume inclusion rule: validated + done projects with score ≥ 7 (8 role slugs) are auto-injected into that role's resume.
 
 ## Agent Smith
 
@@ -25,7 +25,8 @@
   - ai-security: 10
   - data-engineer: 7
   - ai-db-architect: 6
-  - cv-nlp: 6
+  - computer-vision: 1
+  - nlp: 5
   - research-scientist: 4
 
 ## Datomic
@@ -47,7 +48,8 @@
   - ai-security: 6
   - data-engineer: 9
   - ai-db-architect: 10
-  - cv-nlp: 4
+  - computer-vision: 1
+  - nlp: 4
   - research-scientist: 4
 
 ## Inception-of-Context
@@ -69,7 +71,8 @@
   - ai-security: 8
   - data-engineer: 7
   - ai-db-architect: 9
-  - cv-nlp: 5
+  - computer-vision: 1
+  - nlp: 5
   - research-scientist: 3
 
 ## Inception-of-Wisdom
@@ -91,7 +94,8 @@
   - ai-security: 8
   - data-engineer: 7
   - ai-db-architect: 9
-  - cv-nlp: 8
+  - computer-vision: 1
+  - nlp: 5
   - research-scientist: 5
 
 ## RAG against the machine
@@ -113,7 +117,8 @@
   - ai-security: 8
   - data-engineer: 8
   - ai-db-architect: 9
-  - cv-nlp: 6
+  - computer-vision: 1
+  - nlp: 7
   - research-scientist: 3
 
 ## Digital Twin IoT Platform
@@ -135,7 +140,8 @@
   - ai-security: 4
   - data-engineer: 10
   - ai-db-architect: 10
-  - cv-nlp: 6
+  - computer-vision: 3
+  - nlp: 2
   - research-scientist: 3
 
 ## Multi-Agent IoT Operations Assistant
@@ -157,7 +163,8 @@
   - ai-security: 9
   - data-engineer: 6
   - ai-db-architect: 6
-  - cv-nlp: 5
+  - computer-vision: 1
+  - nlp: 4
   - research-scientist: 4
 
 ## Ship Movement Platform
@@ -178,14 +185,16 @@
   - ai-security: 1
   - data-engineer: 9
   - ai-db-architect: 5
-  - cv-nlp: 6
+  - computer-vision: 1
+  - nlp: 2
   - research-scientist: 4
 
 ## Leaffliction
 
 - status: validated
-- done: false
-- link:
+- done: true
+- date: 2026-12-07
+- link: https://github.com/mylastresort/Leaffliction
 - date:
 - stack: Python, plantCV, image-processing libraries
 - summary: Computer vision pipeline classifying plant leaf diseases: dataset analysis, data augmentation, image transformations, and a classifier reaching above 90% accuracy.
@@ -200,7 +209,8 @@
   - ai-security: 5
   - data-engineer: 7
   - ai-db-architect: 4
-  - cv-nlp: 7
+  - computer-vision: 8
+  - nlp: 1
   - research-scientist: 3
 
 ## Multilayer Perceptron
@@ -208,7 +218,7 @@
 - status: validated
 - done: true
 - link: https://github.com/mylastresort/multilayer-perceptron
-- date: Aug 2026
+- date: 2026-08-08
 - stack: Rust, Neural Networks, Backpropagation, SGD, Adam
 - summary: Configurable MLP with backpropagation from scratch in Rust, YAML-driven training, SGD and Adam optimizers, early stopping, learning-curve exports.
 - bullets:
@@ -220,7 +230,8 @@
   - ai-security: 5
   - data-engineer: 5
   - ai-db-architect: 4
-  - cv-nlp: 10
+  - computer-vision: 7
+  - nlp: 6
   - research-scientist: 10
 
 ## Job Control System
@@ -228,7 +239,7 @@
 - status: validated
 - done: true
 - link: https://github.com/mylastresort/taskmaster
-- date: Sep 2026
+- date: 2026-08-29
 - stack: Go, Job Orchestration, Docker Compose, TOML
 - summary: Supervisor-style job control daemon managing child processes from a config file, with restart policies, hot-reload, and an interactive control shell.
 - bullets:
@@ -241,7 +252,8 @@
   - ai-security: 5
   - data-engineer: 6
   - ai-db-architect: 1
-  - cv-nlp: 5
+  - computer-vision: 2
+  - nlp: 1
   - research-scientist: 4
 
 ## Learn2Slither
@@ -262,14 +274,16 @@
   - ai-security: 1
   - data-engineer: 5
   - ai-db-architect: 1
-  - cv-nlp: 4
+  - computer-vision: 2
+  - nlp: 1
   - research-scientist: 4
 
 ## Total Perspective Vortex
 
 - status: validated
 - done: true
-- link:
+- date: 2026-05-11
+- link: https://github.com/mylastresort/total-perspective-vortex
 - date:
 - stack: Python, MNE, scikit-learn, NumPy, SciPy
 - summary: Brain-computer interface preprocessing EEG motor-imagery data and classifying motion types in near real time with a custom dimensionality-reduction pipeline.
@@ -284,8 +298,9 @@
   - ai-security: 5
   - data-engineer: 7
   - ai-db-architect: 1
-  - cv-nlp: 7
-  - research-scientist: 4
+  - computer-vision: 8
+  - nlp: 1
+  - research-scientist: 5
 
 ## Ftl quantum
 
@@ -306,7 +321,8 @@
   - ai-security: 4
   - data-engineer: 4
   - ai-db-architect: 1
-  - cv-nlp: 1
+  - computer-vision: 1
+  - nlp: 1
   - research-scientist: 3
 
 ## Supercharge
@@ -328,7 +344,8 @@
   - ai-security: 5
   - data-engineer: 6
   - ai-db-architect: 6
-  - cv-nlp: 4
+  - computer-vision: 1
+  - nlp: 2
   - research-scientist: 4
 
 ## ft kalman
@@ -349,7 +366,8 @@
   - ai-security: 0
   - data-engineer: 5
   - ai-db-architect: 1
-  - cv-nlp: 4
+  - computer-vision: 4
+  - nlp: 1
   - research-scientist: 3
 
 ## Hypertube Video Streaming Platform
@@ -357,7 +375,7 @@
 - status: validated
 - done: true
 - link: https://github.com/mylastresort/hypertube
-- date: Dec 2025
+- date: 2025-12-12
 - stack: Go, Next.js, PostgreSQL, Node.js, OAuth2, HLS
 - summary: Scalable Go backend with HLS streaming, PostgreSQL schema with query optimization and connection pooling, Agile delivery with 3 developers.
 - bullets:
@@ -370,7 +388,8 @@
   - ai-security: 3
   - data-engineer: 7
   - ai-db-architect: 6
-  - cv-nlp: 4
+  - computer-vision: 1
+  - nlp: 1
   - research-scientist: 3
 
 ## Expert System
@@ -391,7 +410,8 @@
   - ai-security: 6
   - data-engineer: 5
   - ai-db-architect: 9
-  - cv-nlp: 6
+  - computer-vision: 1
+  - nlp: 4
   - research-scientist: 4
 
 ## Music Room
@@ -400,7 +420,7 @@
 - done: true
 - kind: project
 - link: https://music-room.samytamim.com/
-- date: Dec 2026
+- date: 2026-12-18
 - stack: TypeScript, NestJS, React Native, PostgreSQL, WebSockets, Docker, k6
 - summary: Real-time collaborative music platform for web and mobile with live voting, shared playlists, and offline sync.
 - bullets:
@@ -412,14 +432,16 @@
   - ai-security: 1
   - data-engineer: 3
   - ai-db-architect: 1
-  - cv-nlp: 1
+  - computer-vision: 1
+  - nlp: 1
   - research-scientist: 1
 
 ## Gomoku
 
 - status: validated
 - done: true
-- link:
+- date: 2026-05-24
+- link: https://github.com/mylastresort/gomoku
 - date:
 - stack: Minimax, game-tree search, GUI
 - summary: AI opponent for Gomoku on a 19x19 board with capture and double-three rules, using Minimax with a custom heuristic and a graphical interface.
@@ -433,7 +455,8 @@
   - ai-security: 4
   - data-engineer: 4
   - ai-db-architect: 1
-  - cv-nlp: 4
+  - computer-vision: 2
+  - nlp: 2
   - research-scientist: 3
 
 ## ft kleene
@@ -454,7 +477,8 @@
   - ai-security: 4
   - data-engineer: 6
   - ai-db-architect: 1
-  - cv-nlp: 4
+  - computer-vision: 1
+  - nlp: 4
   - research-scientist: 2
 
 ## Ready Set Boole
@@ -475,14 +499,15 @@
   - ai-security: 1
   - data-engineer: 5
   - ai-db-architect: 1
-  - cv-nlp: 4
+  - computer-vision: 1
+  - nlp: 4
   - research-scientist: 3
 
 ## Enter the Matrix
 
 - status: validated
 - done: true
-- link:
+- link: https://github.com/mylastresort/matrix
 - date:
 - stack: Rust, generics, linear algebra from scratch
 - summary: Generic linear algebra library built from scratch: vector and matrix arithmetic, dot/cross products, norms, determinant, rank, and inversion.
@@ -496,8 +521,9 @@
   - ai-security: 1
   - data-engineer: 1
   - ai-db-architect: 1
-  - cv-nlp: 6
-  - research-scientist: 5
+  - computer-vision: 7
+  - nlp: 2
+  - research-scientist: 6
 
 ## krpsim
 
@@ -517,7 +543,8 @@
   - ai-security: 1
   - data-engineer: 4
   - ai-db-architect: 1
-  - cv-nlp: 5
+  - computer-vision: 1
+  - nlp: 3
   - research-scientist: 3
 
 ## Amazon Co-purchase
@@ -539,14 +566,16 @@
   - ai-security: 5
   - data-engineer: 8
   - ai-db-architect: 5
-  - cv-nlp: 6
+  - computer-vision: 1
+  - nlp: 5
   - research-scientist: 4
 
 ## Churn Prediction
 
 - status: validated
 - done: true
-- link:
+- date: 2026-05-23
+- link: https://github.com/mylastresort/churn
 - date:
 - stack: Python, NumPy, pandas, scikit-learn, TensorFlow, Keras
 - summary: Bank customer churn classifier built as a fully-connected neural network across scikit-learn, Keras, and raw TensorFlow, plus a NumPy implementation from scratch.
@@ -561,14 +590,16 @@
   - ai-security: 5
   - data-engineer: 6
   - ai-db-architect: 5
-  - cv-nlp: 7
-  - research-scientist: 5
+  - computer-vision: 5
+  - nlp: 3
+  - research-scientist: 6
 
 ## Myspotify
 
 - status: validated
 - done: true
-- link:
+- date: 2026-08-18
+- link: https://github.com/mylastresort/myspotify
 - date:
 - stack: Python, pandas, NumPy, scikit-learn, gensim (word2vec)
 - summary: Music recommender system on Million Songs Dataset data spanning non-personalized, content-based, and collaborative filtering approaches.
@@ -583,14 +614,16 @@
   - ai-security: 4
   - data-engineer: 6
   - ai-db-architect: 4
-  - cv-nlp: 3
+  - computer-vision: 1
+  - nlp: 7
   - research-scientist: 3
 
 ## Tweets Sentiment Analysis
 
 - status: validated
 - done: true
-- link:
+- date: 2025-12-30
+- link: https://github.com/mylastresort/tweets
 - date:
 - stack: Python, NLTK, scikit-learn, pandas, NumPy
 - summary: Tweet sentiment classifier (positive/negative/neutral) comparing text vectorizations and ML algorithms to beat 0.832 accuracy.
@@ -605,7 +638,8 @@
   - ai-security: 4
   - data-engineer: 6
   - ai-db-architect: 5
-  - cv-nlp: 5
+  - computer-vision: 1
+  - nlp: 8
   - research-scientist: 3
 
 ## Uber Taxi Demand Forecast
@@ -627,7 +661,8 @@
   - ai-security: 1
   - data-engineer: 4
   - ai-db-architect: 1
-  - cv-nlp: 3
+  - computer-vision: 1
+  - nlp: 2
   - research-scientist: 3
 
 ## Understanding Customer
@@ -649,5 +684,97 @@
   - ai-security: 6
   - data-engineer: 6
   - ai-db-architect: 6
-  - cv-nlp: 7
+  - computer-vision: 1
+  - nlp: 9
   - research-scientist: 5
+
+## DSLR (Data Science × Logistic Regression)
+
+- status: validated
+- done: true
+- date: 2025-12-13
+- link: https://github.com/mylastresort/dslr
+- date:
+- stack: Python, pandas, NumPy, Matplotlib, Seaborn, Logistic Regression
+- summary: Data exploration, visualization and a logistic regression classifier built from scratch to sort Hogwarts students into houses.
+- bullets:
+  - Built a describe utility reporting count, mean, standard deviation, min, quartiles, and max for every numerical feature without using pandas describe().
+  - Created histograms, scatter plots, and pair plots to inspect feature distributions and class separability before modeling.
+  - Implemented logistic regression with gradient descent from scratch to classify students into Hogwarts houses.
+- scores:
+  - ai-engineer: 4
+  - ml-engineer: 7
+  - ai-security: 3
+  - data-engineer: 7
+  - ai-db-architect: 3
+  - computer-vision: 3
+  - nlp: 2
+  - research-scientist: 4
+
+## ft_linear_regression
+
+- status: validated
+- done: true
+- date: 2024-11-20
+- link: https://github.com/mylastresort/ft_linear_regression
+- date:
+- stack: Python, NumPy, Matplotlib, Gradient Descent
+- summary: Single-feature linear regression trained with gradient descent to estimate car prices from mileage.
+- bullets:
+  - Implemented gradient descent updating theta0 and theta1 simultaneously to fit estimatePrice(mileage) = theta0 + theta1 * mileage without ML libraries.
+  - Built separate training and prediction programs persisting learned parameters and estimating prices from user-supplied mileage.
+  - Plotted the dataset and fitted line to inspect convergence and model fit.
+- scores:
+  - ai-engineer: 2
+  - ml-engineer: 6
+  - ai-security: 1
+  - data-engineer: 4
+  - ai-db-architect: 1
+  - computer-vision: 2
+  - nlp: 1
+  - research-scientist: 3
+
+## ft_turing
+
+- status: validated
+- done: true
+- date: 2025-05-02
+- link: https://github.com/mylastresort/ft_turing
+- date:
+- stack: OCaml, Functional Programming, JSON, OPAM
+- summary: Functional interpreter simulating a single-head, single-tape Turing machine from JSON machine descriptions.
+- bullets:
+  - Implemented a single-tape Turing machine simulator in a purely functional style with immutable state transitions.
+  - Parsed JSON machine descriptions (alphabet, states, initial/final states, transitions) and executed machines such as unary subtraction.
+  - Packaged an OCaml Makefile that detects and installs missing libraries via OPAM for reproducible peer evaluation.
+- scores:
+  - ai-engineer: 3
+  - ml-engineer: 3
+  - ai-security: 2
+  - data-engineer: 3
+  - ai-db-architect: 2
+  - computer-vision: 1
+  - nlp: 4
+  - research-scientist: 5
+
+## Inception-of-Things
+
+- status: validated
+- done: true
+- link: https://github.com/Archer-01/inception-of-things
+- date:
+- stack: Vagrant, K3s, K3d, Argo CD, Kubernetes, Ingress
+- summary: Kubernetes introduction provisioning Vagrant VMs with K3s and deploying applications through Ingress, K3d, and Argo CD.
+- bullets:
+  - Provisioned two minimal Vagrant VMs running K3s in controller and agent modes with fixed private-network IPs and passwordless SSH.
+  - Deployed three simple applications behind the K3s Ingress controller with hostname-based routing.
+  - Set up a K3d cluster with Argo CD for declarative GitOps delivery of the applications.
+- scores:
+  - ai-engineer: 4
+  - ml-engineer: 4
+  - ai-security: 4
+  - data-engineer: 5
+  - ai-db-architect: 6
+  - computer-vision: 1
+  - nlp: 1
+  - research-scientist: 2
