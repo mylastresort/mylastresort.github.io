@@ -46,7 +46,14 @@ fs.copyFileSync(
 
 for (const name of ['resume.pdf', 'resume-fr.pdf']) {
   const from = path.join(rootDir, 'public', name)
-  fs.copyFileSync(from, path.join(publicDir, name))
+  const staged = path.join(publicDir, name)
+  // The first app gitignores public/resume*.pdf, so on a clean CI checkout they
+  // only exist here as the precompiled PDFs committed in this app.
+  if (fs.existsSync(from)) {
+    fs.copyFileSync(from, staged)
+  } else if (!fs.existsSync(staged)) {
+    throw new Error(`Missing ${name}: expected it in the main app or staged in resume-viewer/public/`)
+  }
   console.log(`resume-viewer/public/${name}`)
 }
 
