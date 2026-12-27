@@ -1,0 +1,302 @@
+---
+import '../styles/global.css'
+import rolesData from '../data/roles.json'
+
+const categories = rolesData.categories
+const groups = rolesData.roles
+const sections = categories
+  .map((category) => ({
+    ...category,
+    groups: groups.filter((group) => group.category === category.slug),
+  }))
+  .filter((section) => section.groups.length > 0)
+
+const clientData = { categories, groups }
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resumes — Samy Tamim</title>
+  <meta name="description" content="Private resume viewer by role group and language." />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet" />
+  <link rel="icon" type="image/png" href="https://samytamim.com/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script is:inline>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+      var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark.matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+</head>
+<body>
+  <div class="site">
+    <header class="masthead">
+      <div class="masthead-inner">
+        <div class="masthead-left">
+          <p class="eyebrow">Samy Tamim</p>
+          <p class="masthead-note">Private resume viewer</p>
+        </div>
+        <div class="masthead-actions">
+          <div class="lang-toggle" role="radiogroup" aria-label="Language">
+            <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+          </div>
+          <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Switch to dark mode" type="button">
+            <svg class="icon-sun" style="display:none" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="layout">
+        <section class="roles-panel" aria-label="Resume role groups">
+          <div class="panel-header">
+            <h2 class="panel-title">Role groups</h2>
+            <p class="panel-count" id="meta">{groups.length} groups</p>
+          </div>
+
+          <div class="roles-scroll">
+            <div class="roles-scroll-inner" id="resume-list">
+              {sections.map((section) => (
+                <div class="category-section" data-category={section.slug}>
+                  <div class="category-divider">
+                    <span class="category-name">{section.label}</span>
+                  </div>
+                  <div class="role-list">
+                    {section.groups.map((group, index) => (
+                      <button
+                        type="button"
+                        class={'role-card' + (index === 0 && section === sections[0] ? ' is-selected' : '')}
+                        data-slug={group.slug}
+                        aria-pressed={index === 0 && section === sections[0] ? 'true' : 'false'}
+                      >
+                        <div class="role-card-top">
+                          <span class="role-name">{group.label}</span>
+                          <span class="role-arrow" aria-hidden="true">↗</span>
+                        </div>
+                        <span class="role-headline">{group.headline}</span>
+                        <div class="role-bottom">
+                          <span class="label-count">
+                            {group.labels.length === 1 ? '1 label' : `${group.labels.length} labels`}
+                          </span>
+                          <span class="role-langs" aria-label="Available languages">
+                            <span class="lang-pill is-current" data-lang-pill="en" data-group={group.slug}>EN</span>
+                            <span class="lang-pill" data-lang-pill="fr" data-group={group.slug}>FR</span>
+                          </span>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <aside class="action-panel" aria-label="Resume actions">
+          <p class="action-eyebrow" id="viewer-label">Engineering</p>
+          <h2 class="action-title" id="viewer-title">{groups[0].label}</h2>
+          <p class="action-desc" id="viewer-sub">{groups[0].headline}</p>
+
+          <div class="action-box">
+            <div class="action-box-row">
+              <span class="action-box-label">Language</span>
+              <span class="action-box-value" id="viewer-lang">English</span>
+            </div>
+            <div class="action-box-row">
+              <span class="action-box-label">Available</span>
+              <span class="action-box-value" id="viewer-availability">2 labels · 1 in EN</span>
+            </div>
+          </div>
+
+          <div class="label-list" id="label-list"></div>
+
+          <p class="action-note" id="viewer-note">The PDF opens in a new tab. Nothing is embedded or preloaded.</p>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script define:vars={{ clientData }}>
+    (function () {
+      var categories = (clientData && clientData.categories) || [];
+      var groups = (clientData && clientData.groups) || [];
+      var currentLang = 'en';
+      var currentGroupSlug = groups.length ? groups[0].slug : '';
+
+      var listEl = document.getElementById('resume-list');
+      var actionPanel = document.querySelector('.action-panel');
+      var viewerLabel = document.getElementById('viewer-label');
+      var viewerTitle = document.getElementById('viewer-title');
+      var viewerSub = document.getElementById('viewer-sub');
+      var viewerLang = document.getElementById('viewer-lang');
+      var viewerAvailability = document.getElementById('viewer-availability');
+      var viewerNote = document.getElementById('viewer-note');
+      var labelList = document.getElementById('label-list');
+      var meta = document.getElementById('meta');
+      var langButtons = Array.prototype.slice.call(document.querySelectorAll('.lang-btn'));
+      var themeToggle = document.getElementById('theme-toggle');
+
+      function langName(code) { return code === 'fr' ? 'Français' : 'English'; }
+      function getGroup(slug) {
+        for (var i = 0; i < groups.length; i++) if (groups[i].slug === slug) return groups[i];
+        return groups[0];
+      }
+      function fileFor(label, lang) { return label && label.files ? (label.files[lang] || '') : ''; }
+      function downloadName(label, lang) {
+        var safe = (label.title || label.slug || 'resume').replace(/[^a-zA-Z0-9]+/g, '-');
+        return 'Samy-Tamim-' + safe + '-' + lang.toUpperCase() + '.pdf';
+      }
+      function categoryName(slug) {
+        for (var i = 0; i < categories.length; i++) if (categories[i].slug === slug) return categories[i].label;
+        return slug || 'Role group';
+      }
+
+      function renderCards() {
+        var cards = Array.prototype.slice.call(listEl.querySelectorAll('.role-card'));
+        cards.forEach(function (card) {
+          var slug = card.getAttribute('data-slug');
+          var group = getGroup(slug);
+          var selected = slug === currentGroupSlug;
+          card.classList.toggle('is-selected', selected);
+          card.setAttribute('aria-pressed', selected ? 'true' : 'false');
+
+          var pills = Array.prototype.slice.call(card.querySelectorAll('.lang-pill'));
+          pills.forEach(function (pill) {
+            var code = pill.getAttribute('data-lang-pill');
+            var has = group.labels.some(function (label) { return !!fileFor(label, code); });
+            pill.classList.toggle('is-missing', !has);
+            pill.classList.toggle('is-current', code === currentLang);
+          });
+        });
+      }
+
+      function renderActions() {
+        var group = getGroup(currentGroupSlug);
+        if (!group) return;
+        var available = group.labels.filter(function (label) { return !!fileFor(label, currentLang); });
+
+        actionPanel.style.setProperty('--cat', 'var(--cat-' + (group.category || 'engineering') + ')');
+        viewerLabel.textContent = categoryName(group.category);
+        viewerTitle.textContent = group.label;
+        viewerSub.textContent = group.headline;
+        viewerLang.textContent = langName(currentLang);
+        viewerAvailability.textContent = group.labels.length + ' label' + (group.labels.length === 1 ? '' : 's') + ' · ' + available.length + ' in ' + currentLang.toUpperCase();
+        viewerNote.textContent = available.length
+          ? 'The PDF opens in a new tab. Nothing is embedded or preloaded.'
+          : 'No ' + langName(currentLang) + ' PDF in this group yet. Switch language or pick another group.';
+
+        labelList.innerHTML = '';
+        group.labels.forEach(function (label) {
+          var file = fileFor(label, currentLang);
+          var row = document.createElement('div');
+          row.className = 'label-row';
+
+          var info = document.createElement('div');
+          info.className = 'label-info';
+          var title = document.createElement('p');
+          title.className = 'label-title';
+          title.textContent = label.title;
+          var status = document.createElement('p');
+          status.className = 'label-status' + (file ? '' : ' is-missing');
+          status.textContent = file
+            ? (currentLang === 'fr' ? 'Français · prêt à ouvrir' : 'English · ready to open')
+            : 'Not available in ' + langName(currentLang);
+          info.appendChild(title);
+          info.appendChild(status);
+
+          var actions = document.createElement('div');
+          actions.className = 'actions';
+          var view = document.createElement('button');
+          view.type = 'button';
+          view.className = 'btn primary' + (file ? '' : ' is-disabled');
+          view.textContent = file ? 'View PDF' : 'Not available';
+          view.disabled = !file;
+          if (file) {
+            view.addEventListener('click', function () {
+              window.open(file, '_blank', 'noopener');
+            });
+          }
+
+          var download = document.createElement('a');
+          download.className = 'btn' + (file ? '' : ' is-disabled');
+          download.textContent = 'Download PDF';
+          if (file) {
+            download.href = file;
+            download.setAttribute('download', downloadName(label, currentLang));
+          } else {
+            download.setAttribute('aria-disabled', 'true');
+            download.addEventListener('click', function (e) { e.preventDefault(); });
+          }
+
+          actions.appendChild(view);
+          actions.appendChild(download);
+          row.appendChild(info);
+          row.appendChild(actions);
+          labelList.appendChild(row);
+        });
+      }
+
+      function syncLang() {
+        langButtons.forEach(function (btn) {
+          var active = btn.getAttribute('data-lang') === currentLang;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        meta.textContent = groups.length + ' groups';
+      }
+
+      function sync() { syncLang(); renderCards(); renderActions(); }
+
+      Array.prototype.slice.call(listEl.querySelectorAll('.role-card')).forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentGroupSlug = btn.getAttribute('data-slug') || currentGroupSlug;
+          sync();
+        });
+      });
+      langButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentLang = btn.getAttribute('data-lang') || 'en';
+          sync();
+        });
+      });
+
+      var sun = themeToggle.querySelector('.icon-sun');
+      var moon = themeToggle.querySelector('.icon-moon');
+      function syncThemeIcon() {
+        var dark = document.documentElement.dataset.theme === 'dark';
+        sun.style.display = dark ? '' : 'none';
+        moon.style.display = dark ? 'none' : '';
+        themeToggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+      }
+      syncThemeIcon();
+      themeToggle.addEventListener('click', function () {
+        var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        syncThemeIcon();
+      });
+      var mq = window.matchMedia('(prefers-color-scheme: dark)');
+      mq.addEventListener('change', function (e) {
+        var saved = null;
+        try { saved = localStorage.getItem('theme'); } catch (err) {}
+        if (saved) return;
+        document.documentElement.dataset.theme = e.matches ? 'dark' : 'light';
+        syncThemeIcon();
+      });
+
+      sync();
+    })();
+  </script>
+</body>
+</html>
