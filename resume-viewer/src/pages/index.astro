@@ -217,15 +217,16 @@ const clientData = { categories, groups }
 
           var actions = document.createElement('div');
           actions.className = 'actions';
-          var view = document.createElement('button');
-          view.type = 'button';
+          var view = document.createElement('a');
           view.className = 'btn primary' + (file ? '' : ' is-disabled');
           view.textContent = file ? 'View PDF' : 'Not available';
-          view.disabled = !file;
           if (file) {
-            view.addEventListener('click', function () {
-              window.open(file, '_blank', 'noopener');
-            });
+            view.href = file;
+            view.target = '_blank';
+            view.rel = 'noopener';
+          } else {
+            view.setAttribute('aria-disabled', 'true');
+            view.addEventListener('click', function (e) { e.preventDefault(); });
           }
 
           var download = document.createElement('a');
