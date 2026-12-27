@@ -508,7 +508,7 @@
 - status: validated
 - done: true
 - link: https://github.com/mylastresort/matrix
-- date:
+- date: 2025-12-12
 - stack: Rust, generics, linear algebra from scratch
 - summary: Generic linear algebra library built from scratch: vector and matrix arithmetic, dot/cross products, norms, determinant, rank, and inversion.
 - bullets:
@@ -762,7 +762,7 @@
 - status: validated
 - done: true
 - link: https://github.com/Archer-01/inception-of-things
-- date:
+- date: 2026-08-29
 - stack: Vagrant, K3s, K3d, Argo CD, Kubernetes, Ingress
 - summary: Kubernetes introduction provisioning Vagrant VMs with K3s and deploying applications through Ingress, K3d, and Argo CD.
 - bullets:

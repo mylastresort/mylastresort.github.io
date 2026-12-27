@@ -13,8 +13,8 @@ Only `status: validated` + `done: true` + `kind: project` entries with a role sc
 | 5 | ft_turing | `projects/ft_turing.pdf` | yes | 2025-05-02 | https://github.com/mylastresort/ft_turing | `nlp` | nlp (7), research-scientist (5), ai-engineer (4) |
 | 6 | Gomoku | `projects/gomoku.pdf` | yes | 2026-05-24 | https://github.com/mylastresort/gomoku | — | research-scientist (6), ai-engineer (3), ml-engineer (3) |
 | 7 | Hypertube Video Streaming Platform | `projects/hypertube.pdf` | yes | 2025-12-12 | https://github.com/mylastresort/hypertube | `ai-engineer`, `ai-security`, `data-engineer`, `ai-db-architect` | data-engineer (9), ai-db-architect (9), ai-engineer (7) |
-| 8 | Inception-of-Things | `projects/inception-of-things.pdf` | yes | — | https://github.com/Archer-01/inception-of-things | `ai-security`, `ai-db-architect` | ai-db-architect (8), ai-security (7), data-engineer (6) |
-| 9 | Enter the Matrix | `projects/matrix.pdf` | yes | — | https://github.com/mylastresort/matrix | `research-scientist` | research-scientist (8), computer-vision (6), ml-engineer (5) |
+| 8 | Inception-of-Things | `projects/inception-of-things.pdf` | yes | 2026-08-29 | https://github.com/Archer-01/inception-of-things | `ai-security`, `ai-db-architect` | ai-db-architect (8), ai-security (7), data-engineer (6) |
+| 9 | Enter the Matrix | `projects/matrix.pdf` | yes | 2025-12-12 | https://github.com/mylastresort/matrix | `research-scientist` | research-scientist (8), computer-vision (6), ml-engineer (5) |
 | 10 | Multilayer Perceptron | `projects/multilayer-perceptron.pdf` | yes | 2026-08-08 | https://github.com/mylastresort/multilayer-perceptron | `ml-engineer`, `computer-vision`, `research-scientist` | ml-engineer (10), research-scientist (10), computer-vision (7) |
 | 11 | Music Room | `projects/music-room.pdf` | yes | 2026-12-18 | https://music-room.samytamim.com/ | `ai-engineer`, `ai-security`, `data-engineer`, `ai-db-architect` | ai-engineer (9), ai-security (8), data-engineer (8) |
 | 12 | Myspotify | `projects/myspotify.pdf` | yes | 2026-08-18 | https://github.com/mylastresort/myspotify | `ml-engineer`, `nlp` | ml-engineer (8), nlp (8), data-engineer (6) |
@@ -41,6 +41,6 @@ The 8 unique role groups above remain distinct; the general resume is the **Soft
 - **ML Engineer**: `Machine Learning Engineer` (`src/resumes/ml-engineer.pdf`) and `Data Scientist` (`src/resumes/data-scientist.pdf`), identical content.
 - Every other group has a single label matching its role (`AI Engineer`, `AI Security Engineer`, `Data Engineer`, `AI Data Architect`, `Computer Vision Engineer`, `NLP Engineer`, `AI Research Scientist`).
 
-Validation dates come from the 42 Intra Level Historics and are mirrored into `date:` in `src/data/projects.md` (rendered in generated resumes). `—` means the date was not present in the supplied historics (`Enter the Matrix` and `Inception-of-Things`); no date was invented.
+Validation dates come from the 42 Intra Level Historics and are mirrored into `date:` in `src/data/projects.md` (rendered in generated resumes). Intra prints one date per same-day validation batch, on the last project of that batch: `Inception-of-Things` shares `2026-08-29` with taskmaster, and `Enter the Matrix` shares `2025-12-12` with hypertube.
 
 Scores in `src/data/projects.md` were locally calibrated to true role fit (the Pinecone key is not available in this environment, so `npm run score` cannot recalculate them); restoring the key and running `npm run score` will overwrite them. Ties in the generator break by validation date recency. Every role has 3 tailored projects with exact dates and at most 2 bullets each.
