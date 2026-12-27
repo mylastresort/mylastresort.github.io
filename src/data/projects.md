@@ -206,12 +206,12 @@
 - scores:
   - ai-engineer: 3
   - ml-engineer: 6
-  - ai-security: 5
-  - data-engineer: 7
-  - ai-db-architect: 4
-  - computer-vision: 8
+  - ai-security: 4
+  - data-engineer: 5
+  - ai-db-architect: 3
+  - computer-vision: 10
   - nlp: 1
-  - research-scientist: 3
+  - research-scientist: 4
 
 ## Multilayer Perceptron
 
@@ -247,11 +247,11 @@
   - Built hot-reloading configuration via SIGHUP applying program changes without disturbing unaffected processes.
   - Extended the Go client/server core with an internal queue handling 1,000+ async tasks/min, dead-letter queues, and automatic retries, shipped via Docker Compose with CI tests.
 - scores:
-  - ai-engineer: 5
-  - ml-engineer: 7
+  - ai-engineer: 8
+  - ml-engineer: 5
   - ai-security: 5
-  - data-engineer: 6
-  - ai-db-architect: 1
+  - data-engineer: 8
+  - ai-db-architect: 6
   - computer-vision: 2
   - nlp: 1
   - research-scientist: 4
@@ -296,11 +296,11 @@
   - ai-engineer: 4
   - ml-engineer: 6
   - ai-security: 5
-  - data-engineer: 7
-  - ai-db-architect: 1
+  - data-engineer: 6
+  - ai-db-architect: 2
   - computer-vision: 8
   - nlp: 1
-  - research-scientist: 5
+  - research-scientist: 6
 
 ## Ftl quantum
 
@@ -383,11 +383,11 @@
   - Designed a PostgreSQL schema with query optimization and connection pooling for improved data retrieval performance.
   - Drove Agile delivery with 3 developers through sprint planning and daily stand-ups.
 - scores:
-  - ai-engineer: 4
-  - ml-engineer: 7
-  - ai-security: 3
-  - data-engineer: 7
-  - ai-db-architect: 6
+  - ai-engineer: 7
+  - ml-engineer: 6
+  - ai-security: 7
+  - data-engineer: 9
+  - ai-db-architect: 9
   - computer-vision: 1
   - nlp: 1
   - research-scientist: 3
@@ -427,14 +427,14 @@
   - Co-developed a real-time collaborative music platform for web/mobile: live voting, shared playlists, offline sync; OAuth2, JWT, rate limiting, Docker, CI/CD, Prometheus, Grafana.
   - 1,600 req/s (0 failures / 24k+ requests, 100 users); 20 concurrent editors, live playlist editing at <100 ms p95, no lost edits.
 - scores:
-  - ai-engineer: 1
-  - ml-engineer: 4
-  - ai-security: 1
-  - data-engineer: 3
-  - ai-db-architect: 1
+  - ai-engineer: 9
+  - ml-engineer: 5
+  - ai-security: 8
+  - data-engineer: 8
+  - ai-db-architect: 8
   - computer-vision: 1
-  - nlp: 1
-  - research-scientist: 1
+  - nlp: 2
+  - research-scientist: 3
 
 ## Gomoku
 
@@ -452,12 +452,12 @@
 - scores:
   - ai-engineer: 3
   - ml-engineer: 3
-  - ai-security: 4
-  - data-engineer: 4
+  - ai-security: 3
+  - data-engineer: 3
   - ai-db-architect: 1
-  - computer-vision: 2
+  - computer-vision: 3
   - nlp: 2
-  - research-scientist: 3
+  - research-scientist: 6
 
 ## ft kleene
 
@@ -516,14 +516,14 @@
   - Built dot product, norms, angle cosine, and cross product without any math library.
   - Implemented matrix multiplication, trace, transpose, row-echelon form, determinant, inverse, and rank, generically over a scalar field type.
 - scores:
-  - ai-engineer: 3
+  - ai-engineer: 4
   - ml-engineer: 5
-  - ai-security: 1
-  - data-engineer: 1
-  - ai-db-architect: 1
-  - computer-vision: 7
+  - ai-security: 4
+  - data-engineer: 2
+  - ai-db-architect: 4
+  - computer-vision: 6
   - nlp: 2
-  - research-scientist: 6
+  - research-scientist: 8
 
 ## krpsim
 
@@ -592,7 +592,7 @@
   - ai-db-architect: 5
   - computer-vision: 5
   - nlp: 3
-  - research-scientist: 6
+  - research-scientist: 9
 
 ## Myspotify
 
@@ -609,14 +609,14 @@
   - Delivered user-to-user and item-to-item collaborative filtering with train/test splits evaluated by precision@k.
   - Organized all five recommenders into classes and a script producing artist and title recommendation dataframes.
 - scores:
-  - ai-engineer: 4
-  - ml-engineer: 7
+  - ai-engineer: 5
+  - ml-engineer: 8
   - ai-security: 4
   - data-engineer: 6
-  - ai-db-architect: 4
+  - ai-db-architect: 5
   - computer-vision: 1
-  - nlp: 7
-  - research-scientist: 3
+  - nlp: 8
+  - research-scientist: 4
 
 ## Tweets Sentiment Analysis
 
@@ -633,13 +633,13 @@
   - Trained and compared multiple classifiers across differently preprocessed datasets with stratified splits.
   - Achieved accuracy ≥ 0.832 on the test set, with word2vec embeddings explored in the bonus.
 - scores:
-  - ai-engineer: 3
-  - ml-engineer: 5
+  - ai-engineer: 4
+  - ml-engineer: 6
   - ai-security: 4
   - data-engineer: 6
   - ai-db-architect: 5
   - computer-vision: 1
-  - nlp: 8
+  - nlp: 10
   - research-scientist: 3
 
 ## Uber Taxi Demand Forecast
@@ -703,13 +703,13 @@
   - Implemented logistic regression with gradient descent from scratch to classify students into Hogwarts houses.
 - scores:
   - ai-engineer: 4
-  - ml-engineer: 7
+  - ml-engineer: 6
   - ai-security: 3
-  - data-engineer: 7
-  - ai-db-architect: 3
+  - data-engineer: 6
+  - ai-db-architect: 4
   - computer-vision: 3
   - nlp: 2
-  - research-scientist: 4
+  - research-scientist: 5
 
 ## ft_linear_regression
 
@@ -725,14 +725,14 @@
   - Built separate training and prediction programs persisting learned parameters and estimating prices from user-supplied mileage.
   - Plotted the dataset and fitted line to inspect convergence and model fit.
 - scores:
-  - ai-engineer: 2
+  - ai-engineer: 3
   - ml-engineer: 6
-  - ai-security: 1
+  - ai-security: 2
   - data-engineer: 4
-  - ai-db-architect: 1
+  - ai-db-architect: 2
   - computer-vision: 2
   - nlp: 1
-  - research-scientist: 3
+  - research-scientist: 4
 
 ## ft_turing
 
@@ -748,13 +748,13 @@
   - Parsed JSON machine descriptions (alphabet, states, initial/final states, transitions) and executed machines such as unary subtraction.
   - Packaged an OCaml Makefile that detects and installs missing libraries via OPAM for reproducible peer evaluation.
 - scores:
-  - ai-engineer: 3
+  - ai-engineer: 4
   - ml-engineer: 3
-  - ai-security: 2
+  - ai-security: 3
   - data-engineer: 3
-  - ai-db-architect: 2
+  - ai-db-architect: 3
   - computer-vision: 1
-  - nlp: 4
+  - nlp: 7
   - research-scientist: 5
 
 ## Inception-of-Things
@@ -770,11 +770,11 @@
   - Deployed three simple applications behind the K3s Ingress controller with hostname-based routing.
   - Set up a K3d cluster with Argo CD for declarative GitOps delivery of the applications.
 - scores:
-  - ai-engineer: 4
+  - ai-engineer: 5
   - ml-engineer: 4
-  - ai-security: 4
-  - data-engineer: 5
-  - ai-db-architect: 6
+  - ai-security: 7
+  - data-engineer: 6
+  - ai-db-architect: 8
   - computer-vision: 1
   - nlp: 1
   - research-scientist: 2

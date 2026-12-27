@@ -139,34 +139,32 @@ AI engineer specializing in applied generative AI: orchestrating complex LLM wor
 
 % ── Projects ─────────────────────────────────────────────────────────────────
 \section{Projects}
-
-\entry{\href{https://github.com/mylastresort/taskmaster}{Job Control System}}{Sep 2026}\\
-\subentry{Go, Async Job Orchestration}{}
-\begin{itemize}
-  \item Building a job orchestration system with an internal queue handling 1\,000+ async tasks/min and 15+ config options.
-  \item Implementing a worker pool with graceful shutdown, dead-letter queues, and automatic retries for fault tolerance.
-  \item Built the \skill{Go} client/server core with supervisor-style \skill{TOML} configuration, shipped via \skill{Docker Compose} with CI tests.
-\end{itemize}
-
-\vspace{0.20em}
-
-\entry{\href{https://github.com/mylastresort/multilayer-perceptron}{Multilayer Perceptron}}{Aug 2026}\\
-\subentry{Rust, Neural Networks, Backpropagation from Scratch}{}
-\begin{itemize}
-  \item Built a configurable MLP with \skill{backpropagation} from scratch in \skill{Rust}, driven by \skill{YAML} training configs.
-  \item Implemented \skill{SGD} and \skill{Adam} optimizers, early stopping, and per-epoch metrics with learning-curve exports.
-\end{itemize}
-
-\vspace{0.28em}
-
-\entry{\href{https://github.com/mylastresort/music-room}{Music Room}}{Dec 2026}\\
+% Auto-generated from src/data/projects.md (validated + done, score >= 7)
+\entry{\href{https://music-room.samytamim.com/}{Music Room}}{2026-12-18}\\
 \subentry{TypeScript, NestJS, React Native, PostgreSQL, WebSockets, Docker, k6}{}
 \begin{itemize}
-  \item Co-developed a real-time collaborative music platform for web/mobile: live voting, shared playlists, offline sync; \skill{OAuth2}, \skill{JWT}, rate limiting, \skill{Docker}, CI/CD, \skill{Prometheus}, \skill{Grafana}.
-  \item 1,600 req/s (0 failures / 24k+ requests, 100 users); 20 concurrent editors, live playlist editing at $<$100\,ms p95, no lost edits.
+  \item Co-developed a real-time collaborative music platform for web/mobile: live voting, shared playlists, offline sync; OAuth2, JWT, rate limiting, Docker, CI/CD, Prometheus, Grafana.
+  \item 1,600 req/s (0 failures / 24k+ requests, 100 users); 20 concurrent editors, live playlist editing at <100 ms p95, no lost edits.
 \end{itemize}
 
-% ── Technical Skills ─────────────────────────────────────────────────────────
+\vspace{0.40em}
+
+\entry{\href{https://github.com/mylastresort/taskmaster}{Job Control System}}{2026-08-29}\\
+\subentry{Go, Job Orchestration, Docker Compose, TOML}{}
+\begin{itemize}
+  \item Implemented process supervision starting jobs as child processes, tracking alive/dead state, and restarting per configurable policies (always, never, unexpected exits only).
+  \item Built hot-reloading configuration via SIGHUP applying program changes without disturbing unaffected processes.
+\end{itemize}
+
+\vspace{0.40em}
+
+\entry{\href{https://github.com/mylastresort/hypertube}{Hypertube Video Streaming Platform}}{2025-12-12}\\
+\subentry{Go, Next.js, PostgreSQL, Node.js, OAuth2, HLS}{}
+\begin{itemize}
+  \item Built a scalable Go backend with HLS streaming and optimized cache management for efficient video delivery.
+  \item Designed a PostgreSQL schema with query optimization and connection pooling for improved data retrieval performance.
+\end{itemize}
+
 \section{Technical Skills}
 
 % The table inherits \small so its rows share the 9pt scale used by the other

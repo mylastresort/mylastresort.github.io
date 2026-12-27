@@ -54,10 +54,11 @@ function awardsSection() {
 
 function projectEntry(p) {
   const bullets = p.bullets.map((b) => `  \\item ${esc(b)}`).join("\n");
+  const date = p.date || "—";
   // Trailing \\ forces the stack line below the title/date line (like the base resume).
   const link = p.link
-    ? `\\entry{\\href{${p.link}}{${esc(p.name)}}}{${esc(p.date)}}\\\\`
-    : `\\entry{${esc(p.name)}}{${esc(p.date)}}\\\\`;
+    ? `\\entry{\\href{${p.link}}{${esc(p.name)}}}{${esc(date)}}\\\\`
+    : `\\entry{${esc(p.name)}}{${esc(date)}}\\\\`;
   return [
     link,
     `\\subentry{${esc(p.stack)}}{}`,
@@ -90,7 +91,11 @@ for (const role of baseRoles) {
 
   const validated = projects
     .filter((p) => p.kind === "project" && p.status === "validated" && p.done === true && (p.scores[role.slug] ?? 0) >= 7)
-    .sort((a, b) => (b.scores[role.slug] ?? 0) - (a.scores[role.slug] ?? 0))
+    .sort((a, b) =>
+      (b.scores[role.slug] ?? 0) - (a.scores[role.slug] ?? 0) ||
+      (b.date || "").localeCompare(a.date || "") ||
+      a.slug.localeCompare(b.slug),
+    )
     .slice(0, 3)
     .map((p) => ({ ...p, bullets: p.bullets.slice(0, 2) }));
 
