@@ -25,7 +25,7 @@ single base resume with project selection driven by a scored tracker.
 | Path | Purpose |
 |---|---|
 | `src/data/projects.md` | **Source of truth**: every project with `status` (validated/pending), `done` (true/false), `kind` (project/experience), and per-role scores 0–10. |
-| `src/data/roles.json` | The 7 target roles: slug, name, headline, summary, ATS keywords. Slugs: `ai-engineer`, `ml-engineer`, `ai-security`, `data-engineer`, `ai-db-architect`, `cv-nlp`, `research-scientist`. |
+| `src/data/roles.json` | The target role groups and categories: slug, name, headline, summary, ATS keywords, label PDFs, and optional `projectOverrides`. |
 | `src/resumes/_base.tex` | Copy of the default ideal resume (`resume/resume.tex` in this repo, originally from the user's master resume). Generation input only. |
 | `src/resumes/<role>.tex` / `.pdf` | Generated per-role LaTeX resumes + compiled PDFs. |
 | `src/role-scores.csv` | Exported project × role score matrix (with `kind`, `done` columns). |

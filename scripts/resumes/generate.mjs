@@ -119,6 +119,7 @@ for (const [langCode, lang] of Object.entries(LANGS)) {
     const title = meta.headline.split("|")[0].trim();
     tex = tex.replace(nameLineRe, `$1  {\\small ${esc(title)}}\\\\[1.5pt]\n`);
     tex = tex.replace(lang.summaryRe, (m, head) => `${head}${esc(meta.summary)}\n\n`);
+    tex = tex.replace(/pdftitle=\{[^}]*\}/, `pdftitle={${esc(lang.labelPdfTitle(title))}}`);
     tex = tex.replace(/pdfsubject=\{[^}]*\}/, `pdfsubject={${langCode === "fr" ? esc(meta.name) : meta.name}}`);
     tex = tex.replace(/pdfkeywords=\{[^}]*\}/, `pdfkeywords={${meta.keywords}}`);
 

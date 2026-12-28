@@ -4,7 +4,8 @@
 > Format contract lives in `AGENTS.md` — keep entries in this exact shape.
 > Status: `validated` (proven, may appear on role resumes) or `pending` (not validated yet).
 > Scores: 0–10 per role. Rubric: 9–10 flagship, 7–8 strong supporting, 5–6 partial, 3–4 tangential, 0–1 none.
-> Role resume inclusion rule: validated + done projects with score ≥ 7 (8 role slugs) are auto-injected into that role's resume.
+> Role resume inclusion rule: validated + done projects with score ≥ 7 are auto-injected into that role's resume
+> (roles with `projectOverrides` use an explicit curated selection instead).
 
 ## Agent Smith
 
@@ -28,6 +29,7 @@
   - computer-vision: 1
   - nlp: 5
   - research-scientist: 4
+  - full-stack: 4
 
 ## Datomic
 
@@ -51,6 +53,7 @@
   - computer-vision: 1
   - nlp: 4
   - research-scientist: 4
+  - full-stack: 4
 
 ## Inception-of-Context
 
@@ -74,6 +77,7 @@
   - computer-vision: 1
   - nlp: 5
   - research-scientist: 3
+  - full-stack: 6
 
 ## Inception-of-Wisdom
 
@@ -97,6 +101,7 @@
   - computer-vision: 1
   - nlp: 5
   - research-scientist: 5
+  - full-stack: 6
 
 ## RAG against the machine
 
@@ -120,6 +125,7 @@
   - computer-vision: 1
   - nlp: 7
   - research-scientist: 3
+  - full-stack: 4
 
 ## Digital Twin IoT Platform
 
@@ -143,6 +149,7 @@
   - computer-vision: 3
   - nlp: 2
   - research-scientist: 3
+  - full-stack: 6
 
 ## Multi-Agent IoT Operations Assistant
 
@@ -166,6 +173,7 @@
   - computer-vision: 1
   - nlp: 4
   - research-scientist: 4
+  - full-stack: 2
 
 ## Ship Movement Platform
 
@@ -188,6 +196,7 @@
   - computer-vision: 1
   - nlp: 2
   - research-scientist: 4
+  - full-stack: 9
 
 ## Leaffliction
 
@@ -217,6 +226,7 @@
   - computer-vision: 10
   - nlp: 1
   - research-scientist: 4
+  - full-stack: 1
 
 ## Multilayer Perceptron
 
@@ -241,6 +251,7 @@
   - computer-vision: 7
   - nlp: 6
   - research-scientist: 10
+  - full-stack: 1
 
 ## Job Control System
 
@@ -267,6 +278,7 @@
   - computer-vision: 2
   - nlp: 1
   - research-scientist: 4
+  - full-stack: 8
 
 ## Learn2Slither
 
@@ -289,6 +301,7 @@
   - computer-vision: 2
   - nlp: 1
   - research-scientist: 4
+  - full-stack: 1
 
 ## Total Perspective Vortex
 
@@ -318,6 +331,7 @@
   - computer-vision: 8
   - nlp: 1
   - research-scientist: 6
+  - full-stack: 1
 
 ## Ftl quantum
 
@@ -341,6 +355,7 @@
   - computer-vision: 1
   - nlp: 1
   - research-scientist: 3
+  - full-stack: 0
 
 ## Supercharge
 
@@ -364,6 +379,7 @@
   - computer-vision: 1
   - nlp: 2
   - research-scientist: 4
+  - full-stack: 8
 
 ## ft kalman
 
@@ -386,6 +402,7 @@
   - computer-vision: 4
   - nlp: 1
   - research-scientist: 3
+  - full-stack: 1
 
 ## Hypertube Video Streaming Platform
 
@@ -412,6 +429,7 @@
   - computer-vision: 1
   - nlp: 1
   - research-scientist: 3
+  - full-stack: 10
 
 ## Expert System
 
@@ -434,6 +452,7 @@
   - computer-vision: 1
   - nlp: 4
   - research-scientist: 4
+  - full-stack: 1
 
 ## Music Room
 
@@ -459,6 +478,7 @@
   - computer-vision: 1
   - nlp: 2
   - research-scientist: 3
+  - full-stack: 10
 
 ## Gomoku
 
@@ -482,6 +502,7 @@
   - computer-vision: 3
   - nlp: 2
   - research-scientist: 6
+  - full-stack: 2
 
 ## ft kleene
 
@@ -504,6 +525,7 @@
   - computer-vision: 1
   - nlp: 4
   - research-scientist: 2
+  - full-stack: 1
 
 ## Ready Set Boole
 
@@ -526,6 +548,7 @@
   - computer-vision: 1
   - nlp: 4
   - research-scientist: 3
+  - full-stack: 1
 
 ## Enter the Matrix
 
@@ -552,6 +575,7 @@
   - computer-vision: 6
   - nlp: 2
   - research-scientist: 8
+  - full-stack: 0
 
 ## krpsim
 
@@ -574,6 +598,7 @@
   - computer-vision: 1
   - nlp: 3
   - research-scientist: 3
+  - full-stack: 1
 
 ## Amazon Co-purchase
 
@@ -597,6 +622,7 @@
   - computer-vision: 1
   - nlp: 5
   - research-scientist: 4
+  - full-stack: 3
 
 ## Churn Prediction
 
@@ -626,6 +652,7 @@
   - computer-vision: 5
   - nlp: 3
   - research-scientist: 9
+  - full-stack: 1
 
 ## Myspotify
 
@@ -655,6 +682,7 @@
   - computer-vision: 1
   - nlp: 8
   - research-scientist: 4
+  - full-stack: 2
 
 ## Tweets Sentiment Analysis
 
@@ -684,6 +712,7 @@
   - computer-vision: 1
   - nlp: 10
   - research-scientist: 3
+  - full-stack: 1
 
 ## Uber Taxi Demand Forecast
 
@@ -707,6 +736,7 @@
   - computer-vision: 1
   - nlp: 2
   - research-scientist: 3
+  - full-stack: 2
 
 ## Understanding Customer
 
@@ -730,6 +760,7 @@
   - computer-vision: 1
   - nlp: 9
   - research-scientist: 5
+  - full-stack: 4
 
 ## DSLR (Data Science × Logistic Regression)
 
@@ -753,6 +784,7 @@
   - computer-vision: 3
   - nlp: 2
   - research-scientist: 5
+  - full-stack: 1
 
 ## ft_linear_regression
 
@@ -776,6 +808,7 @@
   - computer-vision: 2
   - nlp: 1
   - research-scientist: 4
+  - full-stack: 1
 
 ## ft_turing
 
@@ -803,6 +836,7 @@
   - computer-vision: 1
   - nlp: 7
   - research-scientist: 5
+  - full-stack: 1
 
 ## Inception-of-Things
 
@@ -829,3 +863,4 @@
   - computer-vision: 1
   - nlp: 1
   - research-scientist: 2
+  - full-stack: 6

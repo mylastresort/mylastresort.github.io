@@ -17,6 +17,7 @@
   --accent: #2f5ea8;
   --accent-soft: #e9eff8;
   --cat-engineering: #3b6fe0;
+  --cat-full-stack: #c2477e;
   --cat-data: #12946f;
   --cat-research: #8c5be6;
   --cat-architecture: #d47f22;
@@ -46,6 +47,7 @@ body {
   --accent: #8fb0e8;
   --accent-soft: #1b2432;
   --cat-engineering: #7ba4ff;
+  --cat-full-stack: #f38eb9;
   --cat-data: #43cfa3;
   --cat-research: #b795ff;
   --cat-architecture: #f2ad5c;
@@ -231,6 +233,7 @@ a { color: inherit; text-decoration: none; }
   --cat: var(--cat-engineering);
 }
 .category-section[data-category="engineering"] { --cat: var(--cat-engineering); }
+.category-section[data-category="full-stack"] { --cat: var(--cat-full-stack); }
 .category-section[data-category="data"] { --cat: var(--cat-data); }
 .category-section[data-category="research"] { --cat: var(--cat-research); }
 .category-section[data-category="architecture"] { --cat: var(--cat-architecture); }

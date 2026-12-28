@@ -5,6 +5,10 @@
       "label": "Engineering"
     },
     {
+      "slug": "full-stack",
+      "label": "Full Stack"
+    },
+    {
       "slug": "data",
       "label": "Data"
     },
@@ -56,6 +60,50 @@
         "summary": "Ingénieur logiciel construisant des services backend et des systèmes distribués : architectures événementielles, microservices, plateformes IoT et APIs de production avec CI/CD et observabilité.",
         "keywords": "Ingénieur Logiciel, Développeur Backend, Systèmes Distribués, Microservices, Architecture Événementielle, Kubernetes, Kafka, MQTT, Go, Python, Java, TypeScript, Jumeau Numérique, Maintenance Prédictive, Agents IA, MCP, LLM, CI/CD"
       }
+    },
+    {
+      "slug": "full-stack",
+      "name": "Full Stack Engineer",
+      "label": "Full Stack",
+      "category": "full-stack",
+      "headline": "Full Stack Engineer | Web & Mobile Applications, APIs & Real-Time Systems",
+      "summary": "Full-stack engineer with 2+ years of experience building web and mobile products end to end: interactive React and Next.js frontends, NestJS, Go and Flask REST APIs, PostgreSQL/MySQL data models, and real-time WebSockets. Hands-on with OAuth2/JWT, Docker, CI/CD, k6 load testing, and Prometheus/Grafana observability, including a collaborative platform sustaining 1,600 req/s with live editing under 100 ms p95.",
+      "keywords": "Full Stack Engineer, Full Stack Developer, React, Next.js, TypeScript, JavaScript, Node.js, NestJS, Flask, Go, REST API, WebSockets, PostgreSQL, MySQL, SQL Tuning, OAuth2, JWT, Docker, Docker Compose, CI/CD, Kubernetes, k6, Prometheus, Grafana, Web Applications, Mobile Applications",
+      "labels": [
+        {
+          "slug": "full-stack",
+          "title": "Full Stack Engineer",
+          "files": {
+            "en": "/resumes/full-stack.pdf",
+            "fr": "/resumes/full-stack-fr.pdf"
+          },
+          "fr": {
+            "title": "Ingénieur Full Stack"
+          }
+        },
+        {
+          "slug": "full-stack-developer",
+          "title": "Full Stack Developer",
+          "files": {
+            "en": "/resumes/full-stack-developer.pdf",
+            "fr": "/resumes/full-stack-developer-fr.pdf"
+          },
+          "fr": {
+            "title": "Développeur Full Stack"
+          }
+        }
+      ],
+      "fr": {
+        "name": "Ingénieur Full Stack",
+        "headline": "Ingénieur Full Stack | Applications Web & Mobiles, APIs & Temps Réel",
+        "summary": "Ingénieur full stack avec plus de 2 ans d'expérience dans la construction d'applications web et mobiles de bout en bout : interfaces React et Next.js, APIs REST NestJS, Go et Flask, modélisation PostgreSQL/MySQL et temps réel via WebSockets. Pratique d'OAuth2/JWT, Docker, CI/CD, tests de charge k6 et observabilité Prometheus/Grafana, dont une plateforme collaborative tenant 1 600 req/s avec édition live sous 100 ms p95.",
+        "keywords": "Ingénieur Full Stack, Développeur Full Stack, React, Next.js, TypeScript, JavaScript, Node.js, NestJS, Flask, Go, API REST, WebSockets, PostgreSQL, MySQL, Optimisation SQL, OAuth2, JWT, Docker, Docker Compose, CI/CD, Kubernetes, k6, Prometheus, Grafana, Applications Web, Applications Mobiles"
+      },
+      "projectOverrides": [
+        "music-room",
+        "hypertube-video-streaming-platform",
+        "job-control-system"
+      ]
     },
     {
       "slug": "ai-engineer",
