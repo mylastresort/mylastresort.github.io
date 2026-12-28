@@ -60,10 +60,23 @@
 
 \titlespacing{\section}{0pt}{0.40em}{0.20em}
 
+% ── Rythme vertical adaptatif ────────────────────────────────────────────────
+% \resumeLead est ajusté par CV par scripts/resumes/layout.mjs : les CV plus
+% courts gagnent en interligne au lieu de laisser une bande vide en bas. Les
+% espaces extensibles répartissent le reste de la page ; ils se réduisent à zéro
+% sur les CV denses pour préserver la règle d'une seule page.
+\newcommand{\resumeLead}{0.85}
+\newif\ifresumestretch
+\resumestretchtrue
+\AtBeginDocument{\renewcommand{\baselinestretch}{\resumeLead}\selectfont}
+\newcommand{\sectiongap}{\ifresumestretch\vspace{0pt plus 1.2fil minus 1.5pt}\fi}
+\newcommand{\entrygap}{\ifresumestretch\vspace{0pt plus 0.7fil minus 1.0pt}\fi}
+\newcommand{\itemflex}{\ifresumestretch 0.25fil\else 0pt\fi}
+
 % ── Style des listes ─────────────────────────────────────────────────────────
 \setlist[itemize]{
   leftmargin = 1.1em,
-  itemsep    = 0.20pt,
+  itemsep    = 0.20pt plus \itemflex minus 0.2pt,
   topsep     = 0.50pt,
   parsep     = 0pt,
   partopsep  = 0pt
@@ -81,7 +94,6 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 \setlength{\emergencystretch}{1.5em}
-\renewcommand{\baselinestretch}{0.85}
 
 % ─────────────────────────────────────────────────────────────────────────────
 \begin{document}
@@ -95,10 +107,12 @@
 \end{center}
 
 % ── Résumé ───────────────────────────────────────────────────────────────────
+\sectiongap
 \section{Résumé professionnel}
 Architecte de Données IA avec plus de 2 ans d'expérience, concevant le socle informationnel des systèmes autonomes~: backends distribués événementiels pour des plateformes IoT et temps réel, jumeaux numériques avec maintenance prédictive, et agents LLM appuyés sur la recherche vectorielle. Pratique approfondie de \skill{Go}, \skill{Java}, \skill{Python}, \skill{TypeScript}, \skill{Kubernetes}, \skill{Kafka} et \skill{MQTT}. Axé sur scalabilité, tolérance aux pannes, sécurité et pratiques d'ingénierie (revue de code, TDD, CI/CD).
 
 % ── Expérience ───────────────────────────────────────────────────────────────
+\sectiongap
 \section{Expérience professionnelle}
 
 \entry{Ingénieur Logiciel}{Juin 2024 – Nov. 2026}\\
@@ -110,7 +124,7 @@ Architecte de Données IA avec plus de 2 ans d'expérience, concevant le socle i
   \item Évaluation de plusieurs \skill{SPOF} de la plateforme pour garantir la résilience du système.
 \end{itemize}
 
-\vspace{0.20em}
+\vspace{0.20em}\entrygap
 
 \entry{Stagiaire Développement Full-Stack}{Déc. 2023 – Mai 2024}\\
 \subentry{\href{https://um6p.ma/}{UM6P - Université Mohammed VI Polytechnique}}{Rabat, Maroc}
@@ -120,17 +134,20 @@ Architecte de Données IA avec plus de 2 ans d'expérience, concevant le socle i
 \end{itemize}
 
 % ── Formation ───────────────────────────────────────────────────────────────
+\sectiongap
 \section{Formation}
 
 \entry{Diplôme de niveau Master~: \href{https://www.francecompetences.fr/recherche/rncp/39774}{Architecte Expert en Technologies de l'Information} (RNCP Niveau 7, Bac+5)}{Prévu Fév. 2027}\\
 \subentry{\href{https://www.42network.org/}{42}, Paris, France \enspace\textbullet\enspace Spécialisation~: Architecture des Données}{}
 
 % ── Certifications ───────────────────────────────────────────────────────────
+\sectiongap
 \section{Certifications}
 \noindent{\footnotesize \href{https://www.credly.com/badges/b0107895-6e00-49a9-bd79-4754a5b414df/public_url}{\textbf{Implement Load Balancing on Compute Engine Skill Badge}} \enspace|\enspace Google Cloud \hfill \textbf{Déc. 2026}}\\[1pt]
 \noindent{\footnotesize \href{https://www.credly.com/badges/3dbd91ed-4690-4f72-b801-62e4333bfea1/public_url}{\textbf{Prompt Design in Vertex AI Skill Badge}} \enspace|\enspace Google Cloud \hfill \textbf{Nov. 2026}}
 
 % ── Projets ─────────────────────────────────────────────────────────────────
+\sectiongap
 \section{Projets}
 
 \entry{\href{https://github.com/mylastresort/taskmaster}{Système de Contrôle de Tâches}}{2026-08-29}\\
@@ -141,7 +158,7 @@ Architecte de Données IA avec plus de 2 ans d'expérience, concevant le socle i
   \item Construction du cœur client/serveur \skill{Go} avec configuration \skill{TOML} de type superviseur, livré via \skill{Docker Compose} avec tests CI.
 \end{itemize}
 
-\vspace{0.20em}
+\vspace{0.20em}\entrygap
 
 \entry{\href{https://github.com/mylastresort/multilayer-perceptron}{Perceptron Multicouche (MLP)}}{2026-08-08}\\
 \subentry{Rust, Réseaux de Neurones, Backpropagation from Scratch}{}
@@ -150,7 +167,7 @@ Architecte de Données IA avec plus de 2 ans d'expérience, concevant le socle i
   \item Implémentation des optimiseurs \skill{SGD} et \skill{Adam}, early stopping et métriques par époque avec courbes d'apprentissage.
 \end{itemize}
 
-\vspace{0.28em}
+\vspace{0.28em}\entrygap
 
 \entry{\href{https://github.com/mylastresort/music-room}{Music Room}}{2026-12-18}\\
 \subentry{TypeScript, NestJS, React Native, PostgreSQL, WebSockets, Docker, k6}{}
@@ -160,6 +177,7 @@ Architecte de Données IA avec plus de 2 ans d'expérience, concevant le socle i
 \end{itemize}
 
 % ── Compétences techniques ──────────────────────────────────────────────────
+\sectiongap
 \section{Compétences techniques}
 
 {\small

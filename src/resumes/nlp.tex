@@ -52,7 +52,7 @@
 
 % ── Hyperref ─────────────────────────────────────────────────────────────────
 \hypersetup{colorlinks=true, urlcolor=link, hidelinks, pdfnewwindow=true, linkbordercolor={1 1 1},
-  pdftitle={Samy Tamim - AI Data Architect Resume},
+  pdftitle={Samy Tamim - NLP Engineer Resume},
   pdfauthor={Samy Tamim},
   pdfsubject={NLP Specialist},
   pdfkeywords={NLP, Natural Language Processing, BERT, Transformers, RNN, LSTM, Sentiment Analysis, Intent Classification, TF-IDF, BM25, Word2Vec, Stemming, Lemmatization, N-grams, Cosine Similarity, RAG, Retrieval Augmented Generation, Embeddings, Chatbots, Language Models}}
@@ -65,10 +65,23 @@
 
 \titlespacing{\section}{0pt}{0.48em}{0.22em}
 
+% ── Adaptive vertical rhythm ─────────────────────────────────────────────────
+% \resumeLead is tuned per resume by scripts/resumes/layout.mjs: shorter resumes
+% get more generous line spacing instead of a blank band at the bottom. The
+% stretchable gaps spread the remaining slack evenly across the page; they
+% collapse on dense resumes so the one-page rule holds.
+\newcommand{\resumeLead}{1.005}
+\newif\ifresumestretch
+\resumestretchtrue
+\AtBeginDocument{\renewcommand{\baselinestretch}{\resumeLead}\selectfont}
+\newcommand{\sectiongap}{\ifresumestretch\vspace{0pt plus 1.2fil minus 1.5pt}\fi}
+\newcommand{\entrygap}{\ifresumestretch\vspace{0pt plus 0.7fil minus 1.0pt}\fi}
+\newcommand{\itemflex}{\ifresumestretch 0.25fil\else 0pt\fi}
+
 % ── List styling ─────────────────────────────────────────────────────────────
 \setlist[itemize]{
   leftmargin = 1.1em,
-  itemsep    = 1.10pt,
+  itemsep    = 1.10pt plus \itemflex minus 0.2pt,
   topsep     = 1.40pt,
   parsep     = 0pt,
   partopsep  = 0pt
@@ -85,7 +98,6 @@
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
-\renewcommand{\baselinestretch}{1.00}
 
 % ─────────────────────────────────────────────────────────────────────────────
 \begin{document}
@@ -101,10 +113,12 @@
 \end{center}
 
 % ── Summary ──────────────────────────────────────────────────────────────────
+\sectiongap
 \section{Professional Summary}
 NLP specialist building language systems end to end: tweet sentiment classification beating 0.832 accuracy with bag-of-words/TF-IDF and n-gram pipelines, BERT/RNN/LSTM intent classifiers for chatbots with fallback handling, and retrieval-augmented generation with BM25 re-ranking over vector indexes. Strong grounding in classical NLP (stemming, lemmatization, word2vec, cosine similarity) bridging into modern transformer and LLM workflows.
 
 % ── Work Experience ──────────────────────────────────────────────────────────
+\sectiongap
 \section{Work Experience}
 
 \entry{Software Engineer}{Jun 2024 – Nov 2026}\\
@@ -117,7 +131,7 @@ NLP specialist building language systems end to end: tweet sentiment classificat
   \item Evaluated multiple \skill{SPOF} on the platform to ensure the system remains resilient.
 \end{itemize}
 
-\vspace{0.20em}
+\vspace{0.20em}\entrygap
 
 \entry{Full-Stack Development Intern}{Dec 2023 – May 2024}\\
 \subentry{\href{https://um6p.ma/}{UM6P - University Mohammed VI Polytechnic}}{Rabat, Morocco}
@@ -127,17 +141,20 @@ NLP specialist building language systems end to end: tweet sentiment classificat
 \end{itemize}
 
 % ── Education ─────────────────────────────────────────────────────────────────
+\sectiongap
 \section{Education}
 
 \entry{Master\textquotesingle{}s-level Degree: \href{https://www.francecompetences.fr/recherche/rncp/39774}{Expert in IT Architecture} (RNCP Level 7, Bac+5)}{Expected Feb 2027}\\
 \subentry{\href{https://www.42network.org/}{42}, Paris, France \enspace\textbullet\enspace Specialization: Data Architecture}{}
 
 % ── Certifications ───────────────────────────────────────────────────────────
+\sectiongap
 \section{Certifications}
 \noindent{\footnotesize \href{https://www.credly.com/badges/b0107895-6e00-49a9-bd79-4754a5b414df/public_url}{\textbf{Implement Load Balancing on Compute Engine Skill Badge}}\enspace|\enspace Google Cloud \hfill \textbf{Dec 2026}}\\[1pt]
 \noindent{\footnotesize \href{https://www.credly.com/badges/3dbd91ed-4690-4f72-b801-62e4333bfea1/public_url}{\textbf{Prompt Design in Vertex AI Skill Badge}}\enspace|\enspace Google Cloud \hfill \textbf{Nov 2026}}
 
 % ── Projects ─────────────────────────────────────────────────────────────────
+\sectiongap
 \section{Projects}
 % Auto-generated from src/data/projects.md (validated + done, score >= 7)
 \entry{\href{https://github.com/mylastresort/tweets}{Tweets Sentiment Analysis}}{2025-12-30}\\
@@ -147,7 +164,7 @@ NLP specialist building language systems end to end: tweet sentiment classificat
   \item Found the top-10 most similar tweet pairs per preprocessing variant using cosine similarity.
 \end{itemize}
 
-\vspace{0.40em}
+\vspace{0.40em}\entrygap
 
 \entry{\href{https://github.com/mylastresort/myspotify}{Myspotify}}{2026-08-18}\\
 \subentry{Python, pandas, NumPy, scikit-learn, gensim (word2vec)}{}
@@ -156,7 +173,7 @@ NLP specialist building language systems end to end: tweet sentiment classificat
   \item Created 50-track themed collections using keyword matching, word2vec similarity, and classification.
 \end{itemize}
 
-\vspace{0.40em}
+\vspace{0.40em}\entrygap
 
 \entry{\href{https://github.com/mylastresort/ft_turing}{ft\_turing}}{2025-05-02}\\
 \subentry{OCaml, Functional Programming, JSON, OPAM}{}
@@ -165,6 +182,7 @@ NLP specialist building language systems end to end: tweet sentiment classificat
   \item Parsed JSON machine descriptions (alphabet, states, initial/final states, transitions) and executed machines such as unary subtraction.
 \end{itemize}
 
+\sectiongap
 \section{Technical Skills}
 
 % The table inherits \small so its rows share the 9pt scale used by the other

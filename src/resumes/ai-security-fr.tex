@@ -47,7 +47,7 @@
 
 % ── Hyperref ─────────────────────────────────────────────────────────────────
 \hypersetup{colorlinks=true, urlcolor=link, hidelinks, pdfnewwindow=true, linkbordercolor={1 1 1},
-  pdftitle={Samy Tamim - CV Architecte de Données IA},
+  pdftitle={Samy Tamim - CV Ingénieur Sécurité IA},
   pdfauthor={Samy Tamim},
   pdfsubject={Ingénieur Sécurité IA},
   pdfkeywords={Sécurité IA, Injection de Prompt, Sécurité LLM, Garde-fous, Protection des Données, Conformité, OWASP Top 10, OAuth2, JWT, Threat Modeling, SPOF, Résilience, MCP, Abus d'Outils, Adversarial, Vie Privée, Systèmes Automatisés}}
@@ -60,10 +60,23 @@
 
 \titlespacing{\section}{0pt}{0.40em}{0.20em}
 
+% ── Rythme vertical adaptatif ────────────────────────────────────────────────
+% \resumeLead est ajusté par CV par scripts/resumes/layout.mjs : les CV plus
+% courts gagnent en interligne au lieu de laisser une bande vide en bas. Les
+% espaces extensibles répartissent le reste de la page ; ils se réduisent à zéro
+% sur les CV denses pour préserver la règle d'une seule page.
+\newcommand{\resumeLead}{0.913}
+\newif\ifresumestretch
+\resumestretchtrue
+\AtBeginDocument{\renewcommand{\baselinestretch}{\resumeLead}\selectfont}
+\newcommand{\sectiongap}{\ifresumestretch\vspace{0pt plus 1.2fil minus 1.5pt}\fi}
+\newcommand{\entrygap}{\ifresumestretch\vspace{0pt plus 0.7fil minus 1.0pt}\fi}
+\newcommand{\itemflex}{\ifresumestretch 0.25fil\else 0pt\fi}
+
 % ── Style des listes ─────────────────────────────────────────────────────────
 \setlist[itemize]{
   leftmargin = 1.1em,
-  itemsep    = 0.20pt,
+  itemsep    = 0.20pt plus \itemflex minus 0.2pt,
   topsep     = 0.50pt,
   parsep     = 0pt,
   partopsep  = 0pt
@@ -81,7 +94,6 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 \setlength{\emergencystretch}{1.5em}
-\renewcommand{\baselinestretch}{0.85}
 
 % ─────────────────────────────────────────────────────────────────────────────
 \begin{document}
@@ -95,10 +107,12 @@
 \end{center}
 
 % ── Résumé ───────────────────────────────────────────────────────────────────
+\sectiongap
 \section{Résumé professionnel}
 Ingénieur sécurité IA dédié à la sûreté des systèmes automatisés : protection des données, réduction des vulnérabilités d'injection de prompt et d'abus d'outils, et conformité des pipelines LLM. Pratique des garde-fous anti-hallucination pour 98 outils MCP, flux OAuth2/JWT, analyse de SPOF pour la résilience, et pratiques OWASP Top 10 appliquées à l'IA.
 
 % ── Expérience ───────────────────────────────────────────────────────────────
+\sectiongap
 \section{Expérience professionnelle}
 
 \entry{Ingénieur Logiciel}{Juin 2024 – Nov. 2026}\\
@@ -110,7 +124,7 @@ Ingénieur sécurité IA dédié à la sûreté des systèmes automatisés : pro
   \item Évaluation de plusieurs \skill{SPOF} de la plateforme pour garantir la résilience du système.
 \end{itemize}
 
-\vspace{0.20em}
+\vspace{0.20em}\entrygap
 
 \entry{Stagiaire Développement Full-Stack}{Déc. 2023 – Mai 2024}\\
 \subentry{\href{https://um6p.ma/}{UM6P - Université Mohammed VI Polytechnique}}{Rabat, Maroc}
@@ -120,17 +134,20 @@ Ingénieur sécurité IA dédié à la sûreté des systèmes automatisés : pro
 \end{itemize}
 
 % ── Formation ───────────────────────────────────────────────────────────────
+\sectiongap
 \section{Formation}
 
 \entry{Diplôme de niveau Master~: \href{https://www.francecompetences.fr/recherche/rncp/39774}{Architecte Expert en Technologies de l'Information} (RNCP Niveau 7, Bac+5)}{Prévu Fév. 2027}\\
 \subentry{\href{https://www.42network.org/}{42}, Paris, France \enspace\textbullet\enspace Spécialisation~: Architecture des Données}{}
 
 % ── Certifications ───────────────────────────────────────────────────────────
+\sectiongap
 \section{Certifications}
 \noindent{\footnotesize \href{https://www.credly.com/badges/b0107895-6e00-49a9-bd79-4754a5b414df/public_url}{\textbf{Implement Load Balancing on Compute Engine Skill Badge}}\enspace|\enspace Google Cloud \hfill \textbf{Dec 2026}}\\[1pt]
 \noindent{\footnotesize \href{https://www.credly.com/badges/3dbd91ed-4690-4f72-b801-62e4333bfea1/public_url}{\textbf{Prompt Design in Vertex AI Skill Badge}}\enspace|\enspace Google Cloud \hfill \textbf{Nov 2026}}
 
 % ── Projets ─────────────────────────────────────────────────────────────────
+\sectiongap
 \section{Projets}
 % Généré automatiquement depuis src/data/projects.md (validated + done, score >= 7)
 \entry{\href{https://music-room.samytamim.com/}{Music Room}}{2026-12-18}\\
@@ -140,7 +157,7 @@ Ingénieur sécurité IA dédié à la sûreté des systèmes automatisés : pro
   \item 1,600 req/s (0 échec / 24k+ requêtes, 100 utilisateurs); 20 éditeurs simultanés, édition live des playlists à <100 ms p95, aucune édition perdue.
 \end{itemize}
 
-\vspace{0.10em}
+\vspace{0.10em}\entrygap
 
 \entry{\href{https://github.com/Archer-01/inception-of-things}{Inception-of-Things}}{2026-08-29}\\
 \subentry{Vagrant, K3s, K3d, Argo CD, Kubernetes, Ingress}{}
@@ -150,7 +167,7 @@ Ingénieur sécurité IA dédié à la sûreté des systèmes automatisés : pro
   \item Mise en place d'un cluster K3d avec Argo CD pour une livraison GitOps déclarative des applications.
 \end{itemize}
 
-\vspace{0.10em}
+\vspace{0.10em}\entrygap
 
 \entry{\href{https://github.com/mylastresort/hypertube}{Hypertube Video Streaming Platform}}{2025-12-12}\\
 \subentry{Go, Next.js, PostgreSQL, Node.js, OAuth2, HLS}{}
@@ -160,6 +177,7 @@ Ingénieur sécurité IA dédié à la sûreté des systèmes automatisés : pro
   \item Pilotage de la livraison Agile avec 3 développeurs via planification de sprints et daily stand-ups.
 \end{itemize}
 
+\sectiongap
 \section{Compétences techniques}
 
 {\small

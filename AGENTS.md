@@ -36,7 +36,7 @@ single base resume with project selection driven by a scored tracker.
 
 ```bash
 npm run resumes        # regenerate src/resumes/<role>.tex
-npm run pdf:resumes    # compile to PDF; FAILS if any resume exceeds one page
+npm run pdf:resumes    # tune vertical rhythm, compile to PDF; FAILS if any resume exceeds one page
 npm run score          # recalculate all scores from Pinecone similarity
 npm run sync:pinecone  # src/data/projects.md -> Pinecone (status/done/kind/scores metadata)
 ```
@@ -58,6 +58,15 @@ embedding of every project (Pinecone index `role-resume-projects`, integrated mo
 `llama-text-embed-v2`, namespace `projects`); similarity is rank-normalized to the role's
 strongest match (`round(10 * sim / max)`, capped at 6 below 0.25 absolute similarity, at 1 below
 0.12). `npm run score` rewrites the scores into `src/data/projects.md`.
+
+## Vertical rhythm (adaptive page fill)
+
+Templates (`src/resumes/_base*.tex`, `resume/resume*.tex`) define `\resumeLead`
+(line spacing) and stretchable gaps (`\sectiongap`, `\entrygap`, `\itemflex`).
+`scripts/resumes/layout.mjs` (run by `pdf:resumes` and `npm run resume`) tunes
+`\resumeLead` per resume so shorter resumes use more generous leading and fill the
+page evenly instead of leaving a blank band at the bottom, while dense resumes
+keep their leading and still fit on one page inside the margins.
 
 ## Honesty rules (non-negotiable)
 

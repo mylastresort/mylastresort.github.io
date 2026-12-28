@@ -39,8 +39,8 @@ const LANGS = {
     base: "src/resumes/_base.tex",
     generalSource: "resume/resume.tex",
     summaryRe: /(\\section\{Professional Summary\}\n)[\s\S]*?(?=% ── Work Experience|\\section\{Work Experience\})/,
-    projectsRe: /(\\section\{Projects\}\n)[\s\S]*?(\\section\{Technical Skills\})/,
-    awardsRe: /(% ── Certifications ─[^\n]*\n[\s\S]*?(?=% ── (?:Projects|Projets)|\\section\{(?:Projects|Projets|Technical Skills|Compétences)\}|\\end\{document\})|(?:\\vspace\{0\.18em\}\n)?\\noindent\{\\footnotesize \\textbf\{Certification[^}]*:\}[\s\S]*?(?=% ── (?:Projects|Projets)|\\section\{(?:Projects|Projets)\}|\\end\{document\}))/,
+    projectsRe: /(\\section\{Projects\}\n)[\s\S]*?(\\sectiongap\n\\section\{Technical Skills\})/,
+    awardsRe: /(% ── Certifications ─[^\n]*\n[\s\S]*?(?=% ── (?:Projects|Projets)|(?:\\sectiongap\n)?\\section\{(?:Projects|Projets|Technical Skills|Compétences)\}|\\end\{document\})|(?:\\vspace\{0\.18em\}\n)?\\noindent\{\\footnotesize \\textbf\{Certification[^}]*:\}[\s\S]*?(?=% ── (?:Projects|Projets)|(?:\\sectiongap\n)?\\section\{(?:Projects|Projets)\}|\\end\{document\}))/,
     awardsHeading: "Certifications",
     projectsComment: "% Auto-generated from src/data/projects.md (validated + done, score >= 7)",
     projectGap: "0.40em",
@@ -59,8 +59,8 @@ const LANGS = {
     base: "src/resumes/_base-fr.tex",
     generalSource: "resume/resume-fr.tex",
     summaryRe: /(\\section\{Résumé professionnel\}\n)[\s\S]*?(?=% ── Expérience|\\section\{Expérience professionnelle\})/,
-    projectsRe: /(\\section\{Projets\}\n)[\s\S]*?(\\section\{Compétences techniques\})/,
-    awardsRe: /(% ── Certifications ─[^\n]*\n[\s\S]*?(?=% ── (?:Projets|Projects)|\\section\{(?:Projets|Projects|Compétences techniques|Technical Skills)\}|\\end\{document\})|(?:\\vspace\{0\.18em\}\n)?\\noindent\{\\footnotesize \\textbf\{Certification[^}]*:\}[\s\S]*?(?=% ── (?:Projets|Projects)|\\section\{(?:Projets|Projects)\}|\\end\{document\}))/,
+    projectsRe: /(\\section\{Projets\}\n)[\s\S]*?(\\sectiongap\n\\section\{Compétences techniques\})/,
+    awardsRe: /(% ── Certifications ─[^\n]*\n[\s\S]*?(?=% ── (?:Projets|Projects)|(?:\\sectiongap\n)?\\section\{(?:Projets|Projects|Compétences techniques|Technical Skills)\}|\\end\{document\})|(?:\\vspace\{0\.18em\}\n)?\\noindent\{\\footnotesize \\textbf\{Certification[^}]*:\}[\s\S]*?(?=% ── (?:Projets|Projects)|(?:\\sectiongap\n)?\\section\{(?:Projets|Projects)\}|\\end\{document\}))/,
     awardsHeading: "Certifications",
     projectsComment: "% Généré automatiquement depuis src/data/projects.md (validated + done, score >= 7)",
     projectGap: "0.10em",
@@ -88,7 +88,7 @@ function awardEntry(a) {
 function awardsSection(lang) {
   if (awards.length === 0) return "";
   const body = awards.map(awardEntry).join("\\\\[1pt]\n");
-  return `% ── Certifications ───────────────────────────────────────────────────────────\n\\section{${lang.awardsHeading}}\n${body}\n\n`;
+  return `% ── Certifications ───────────────────────────────────────────────────────────\n\\sectiongap\n\\section{${lang.awardsHeading}}\n${body}\n\n`;
 }
 
 function projectEntry(p, lang) {
@@ -149,7 +149,7 @@ for (const [langCode, lang] of Object.entries(LANGS)) {
     ).slice(0, 3).map((p) => ({ ...p, bullets: lang.bullets(p).slice(0, 2) }));
 
     if (validated.length > 0) {
-      const body = validated.map((p) => projectEntry(p, lang)).join(`\n\n\\vspace{${lang.projectGap}}\n\n`);
+      const body = validated.map((p) => projectEntry(p, lang)).join(`\n\n\\vspace{${lang.projectGap}}\\entrygap\n\n`);
       const provenance = role.projectOverrides
         ? (langCode === "fr"
           ? "% Sélection explicite (role.projectOverrides) depuis src/data/projects.md (validated + done)"
