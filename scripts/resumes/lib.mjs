@@ -44,7 +44,10 @@ export function parseProjects() {
       status: field("status") === "validated" ? "validated" : "pending",
       done: field("done") === "true",
       link: field("link"), date: field("date"), stack: field("stack"),
-      summary: field("summary"), bullets: list("bullets"), scores,
+      summary: field("summary"),
+      bullets: list("bullets"),
+      bullets_fr: list("bullets_fr"),
+      scores,
     });
   }
   return projects;

@@ -1,0 +1,181 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Samy Tamim — CV (LaTeX), version française senior/ATS
+% Compilateur : pdflatex / XeLaTeX
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[10pt,a4paper]{article}
+
+% ── Packages ─────────────────────────────────────────────────────────────────
+\usepackage[top=0.50in, bottom=0.50in, left=0.55in, right=0.55in]{geometry}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{array}
+\usepackage{tabularx}
+
+% ── Fonts (Carlito, métriquement compatible avec Calibri) ────────────────────
+\newif\ifluafonts
+\ifdefined\XeTeXrevision\luafontstrue\fi
+\ifdefined\directlua\luafontstrue\fi
+
+\ifluafonts
+  \usepackage{fontspec}
+  \usepackage{textcomp}
+  \usepackage[expansion=false]{microtype}
+  \IfFontExistsTF{Carlito}
+    {\setmainfont{Carlito}[Ligatures=TeX, Numbers=Lining, BoldFont={Carlito Bold}]}
+    {\setmainfont{Latin Modern Roman}[Ligatures=TeX]%
+     \PackageWarning{resume}{Carlito system font not found - falling back. Install fonts-crosextra-carlito for Carlito}}
+  \newcommand{\skill}[1]{\textbf{#1}}
+\else
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp}
+  \IfFileExists{carlito.sty}
+    {\usepackage[lining]{carlito}%
+     \renewcommand{\familydefault}{\sfdefault}}
+    {\usepackage{lmodern}%
+     \PackageWarning{resume}{carlito.sty not found - falling back to lmodern. Install texlive-fonts-extra for Carlito}}
+  \usepackage[expansion=false]{microtype}
+  \DisableLigatures{family=*}
+  \newcommand{\skill}[1]{\textbf{#1}}
+\fi
+
+% ── Couleurs ─────────────────────────────────────────────────────────────────
+\definecolor{accent}{HTML}{1A1A2E}
+\definecolor{link}{HTML}{2563EB}
+
+% ── Hyperref ─────────────────────────────────────────────────────────────────
+\hypersetup{colorlinks=true, urlcolor=link, hidelinks, pdfnewwindow=true, linkbordercolor={1 1 1},
+  pdftitle={Samy Tamim - CV Architecte de Données IA},
+  pdfauthor={Samy Tamim},
+  pdfsubject={Spécialiste Vision par Ordinateur},
+  pdfkeywords={Vision par Ordinateur, Classification d'Images, Augmentation de Données, Transformation d'Images, Extraction de Caractéristiques, OpenCV, plantCV, Imagerie Médicale, IA Santé, Robotique Autonome, Spatial Computing, Fusion de Capteurs, Filtre de Kalman, EEG, Reconnaissance de Motifs, Python}}
+
+% ── Style des sections ───────────────────────────────────────────────────────
+\titleformat{\section}
+  {\normalsize\bfseries\color{accent}}
+  {}{0em}{}
+  [\vspace{-0.38em}\rule{\linewidth}{0.7pt}\vspace{-0.33em}]
+
+\titlespacing{\section}{0pt}{0.40em}{0.20em}
+
+% ── Style des listes ─────────────────────────────────────────────────────────
+\setlist[itemize]{
+  leftmargin = 1.1em,
+  itemsep    = 0.20pt,
+  topsep     = 0.50pt,
+  parsep     = 0pt,
+  partopsep  = 0pt
+}
+
+% ── Commandes utilitaires ────────────────────────────────────────────────────
+\newcommand{\entry}[2]{%
+  \noindent\textbf{#1}\hfill{\small\textbf{#2}}\vspace{0.04em}%
+}
+\newcommand{\subentry}[2]{%
+  \noindent{\small #1}\hfill{\footnotesize #2}\vspace{0.04em}%
+}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\baselinestretch}{0.85}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\begin{document}
+
+% ── En-tête ──────────────────────────────────────────────────────────────────
+\begin{center}
+  {\LARGE\bfseries\color{accent} Samy Tamim}\\[1.5pt]
+  {\small Ingénieur Vision par Ordinateur}\\[1.5pt]
+  \footnotesize
+  +33 7 43 94 16 84 \enspace\textbullet\enspace \href{mailto:contact@samytamim.com}{contact@samytamim.com} \enspace\textbullet\enspace \href{https://linkedin.com/in/samy-tamim}{https://linkedin.com/in/samy-tamim} \enspace\textbullet\enspace \href{https://samytamim.com}{https://samytamim.com} \enspace\textbullet\enspace \href{https://github.com/mylastresort}{https://github.com/mylastresort}
+\end{center}
+
+% ── Résumé ───────────────────────────────────────────────────────────────────
+\section{Résumé professionnel}
+Spécialiste vision par ordinateur appliquant l'intelligence image à des domaines concrets : pipeline de classification de maladies de plantes (analyse de dataset, augmentation, extraction de caractéristiques, > 90 \% de précision), suivi de trajectoire par fusion de capteurs pour systèmes autonomes, et classification EEG d'imagerie motrice. Construit des pipelines de perception from first principles et les valide par des métriques rigoureuses.
+
+% ── Expérience ───────────────────────────────────────────────────────────────
+\section{Expérience professionnelle}
+
+\entry{Ingénieur Logiciel}{Juin 2024 – Nov. 2026}\\
+\subentry{\href{https://um6p.ma/}{UM6P - Université Mohammed VI Polytechnique}}{Rabat, Maroc}
+\begin{itemize}
+  \item Conception et direction de l'architecture d'une plateforme de jumeau numérique pour la supervision IoT et la maintenance prédictive, ingérant les données de capteurs d'équipements industriels via \skill{MQTT} avec analyses en temps réel.
+  \item Développement d'un assistant d'exploitation IoT multi-agents sur \skill{Google ADK}~: sous-agents spécialisés (finder d'actifs, agent de télémétrie, agent PdM) en agent-as-tool, modèles \skill{Ollama} locaux et \skill{LiteLLM} en couche proxy pour des appels d'outils fiables, streaming et raisonnement, et environ 98 outils exposés via \skill{MCP} avec garde-fous contre les hallucinations~; évaluation des modèles et des agents via des benchmarks fondés sur les trajectoires.
+  \item Développement de microservices \skill{Kafka} et \skill{Python} avec cache \skill{Redis}, architecture entièrement \skill{sans état} (stateless), y compris les consommateurs et les flux.
+  \item Évaluation de plusieurs \skill{SPOF} de la plateforme pour garantir la résilience du système.
+\end{itemize}
+
+\vspace{0.20em}
+
+\entry{Stagiaire Développement Full-Stack}{Déc. 2023 – Mai 2024}\\
+\subentry{\href{https://um6p.ma/}{UM6P - Université Mohammed VI Polytechnique}}{Rabat, Maroc}
+\begin{itemize}
+  \item Développement, en équipe \skill{Agile} pluridisciplinaire, d'une plateforme suivant plus de 200 mouvements de navires par jour pour le commerce d'engrais, avec informations temps réel sur la chaîne d'approvisionnement et cartes interactives basées sur \skill{React.js} et Leaflet.js pour la visualisation.
+  \item Conception d'une API REST \skill{Flask} avec \skill{MySQL}, améliorant les performances du tableau de bord grâce à l'optimisation des requêtes et à la mise en cache.
+\end{itemize}
+
+% ── Formation ───────────────────────────────────────────────────────────────
+\section{Formation}
+
+\entry{Diplôme de niveau Master~: \href{https://www.francecompetences.fr/recherche/rncp/39774}{Architecte Expert en Technologies de l'Information} (RNCP Niveau 7, Bac+5)}{Prévu Fév. 2027}\\
+\subentry{\href{https://www.42network.org/}{42}, Paris, France \enspace\textbullet\enspace Spécialisation~: Architecture des Données}{}
+
+% ── Certifications ───────────────────────────────────────────────────────────
+\section{Certifications}
+\noindent{\footnotesize \href{https://www.credly.com/badges/b0107895-6e00-49a9-bd79-4754a5b414df/public_url}{\textbf{Implement Load Balancing on Compute Engine Skill Badge}}\enspace|\enspace Google Cloud \hfill \textbf{Dec 2026}}\\[1pt]
+\noindent{\footnotesize \href{https://www.credly.com/badges/3dbd91ed-4690-4f72-b801-62e4333bfea1/public_url}{\textbf{Prompt Design in Vertex AI Skill Badge}}\enspace|\enspace Google Cloud \hfill \textbf{Nov 2026}}
+
+% ── Projets ─────────────────────────────────────────────────────────────────
+\section{Projets}
+% Généré automatiquement depuis src/data/projects.md (validated + done, score >= 7)
+\entry{\href{https://github.com/mylastresort/Leaffliction}{Leaffliction}}{2026-12-07}\\
+\subentry{Python, plantCV, image-processing libraries}{}
+\begin{itemize}
+  \item Développement d'un analyseur de distribution produisant des diagrammes circulaires et à barres par type de plante et catégorie de maladie.
+  \item Implémentation de six techniques d'augmentation d'images (retournement, rotation, cisaillement, recadrage, distorsion) pour équilibrer le jeu de données.
+  \item Application de six transformations d'extraction de caractéristiques dont flou gaussien, masques, pseudo-repères et histogrammes de couleurs.
+  \item Entraînement et validation d'un classifieur de maladies dépassant 90 \% de précision sur plus de 100 images de validation.
+\end{itemize}
+
+\vspace{0.10em}
+
+\entry{\href{https://github.com/mylastresort/total-perspective-vortex}{Total Perspective Vortex}}{2026-05-11}\\
+\subentry{Python, MNE, scikit-learn, NumPy, SciPy}{}
+\begin{itemize}
+  \item Analyse et visualisation de données EEG PhysioNet avec MNE, filtrage des signaux bruts et extraction de puissance fréquentielle par canal.
+  \item Implémentation d'un algorithme de réduction de dimensionnalité de type CSP intégré comme transformateur scikit-learn via BaseEstimator et TransformerMixin.
+  \item Construction d'un pipeline entraînement/prédiction avec validation croisée atteignant plus de 60 \% de précision moyenne sur des sujets inédits.
+  \item Prédiction en streaming temps réel sur des chunks EEG avec une contrainte de latence de 2 secondes.
+\end{itemize}
+
+\vspace{0.10em}
+
+\entry{\href{https://github.com/mylastresort/multilayer-perceptron}{Multilayer Perceptron}}{2026-08-08}\\
+\subentry{Rust, Neural Networks, Backpropagation, SGD, Adam}{}
+\begin{itemize}
+  \item Développement d'un MLP configurable avec rétropropagation de zéro en Rust, piloté par des configurations YAML.
+  \item Implémentation des optimiseurs SGD et Adam, early stopping et métriques par époque avec courbes d'apprentissage.
+\end{itemize}
+
+\section{Compétences techniques}
+
+{\small
+\renewcommand{\arraystretch}{0.98}
+\begin{tabularx}{\linewidth}{@{} >{\bfseries}l X @{}}
+  Langages            & TypeScript, JavaScript, Python, Go, Java, C, C++, OCaml, SQL \\
+  Frontend            & React, Next.js, Angular, HTML/CSS, Tailwind CSS, Leaflet.js \\
+  Backend \& Données  & Node.js, NestJS, FastAPI, Spring Boot, API REST, PostgreSQL, MySQL, MongoDB, Redis, Optimisation SQL, Kafka, FFmpeg \\
+  Cloud \& DevOps     & Docker, Docker Compose, Kubernetes, Linux, Vagrant, ArgoCD, GitLab CI/CD, GitHub Actions,\newline Git, AWS, IaC, Terraform, k6, Prometheus, Grafana, Administration Système \\
+  Architecture        & Systèmes Distribués, Conception de Systèmes, Architecture Événementielle, Microservices, Design Patterns, Scalabilité, Tolérance aux Pannes \\
+  IA \& Agents        & Google ADK, MCP, Systèmes Multi-Agents, Ollama (LLM locaux), Tool Calling, Prompt Engineering, Évaluation de LLM \\
+  IoT \& Temps Réel   & MQTT, WebSockets, Jumeaux Numériques, Traitement de Données Temps Réel \\
+  Sécurité            & OAuth2, JWT, OWASP Top 10 \\
+\end{tabularx}
+}
+
+\end{document}

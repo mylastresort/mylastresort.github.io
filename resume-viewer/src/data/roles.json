@@ -33,6 +33,9 @@
           "files": {
             "en": "/resume.pdf",
             "fr": "/resume-fr.pdf"
+          },
+          "fr": {
+            "title": "Ingénieur Logiciel"
           }
         },
         {
@@ -40,10 +43,19 @@
           "title": "Backend Developer",
           "files": {
             "en": "/resumes/backend-developer.pdf",
-            "fr": null
+            "fr": "/resumes/backend-developer-fr.pdf"
+          },
+          "fr": {
+            "title": "Développeur Backend"
           }
         }
-      ]
+      ],
+      "fr": {
+        "name": "Ingénierie Logicielle",
+        "headline": "Ingénieur Logiciel | Backend & Systèmes Distribués",
+        "summary": "Ingénieur logiciel construisant des services backend et des systèmes distribués : architectures événementielles, microservices, plateformes IoT et APIs de production avec CI/CD et observabilité.",
+        "keywords": "Ingénieur Logiciel, Développeur Backend, Systèmes Distribués, Microservices, Architecture Événementielle, Kubernetes, Kafka, MQTT, Go, Python, Java, TypeScript, Jumeau Numérique, Maintenance Prédictive, Agents IA, MCP, LLM, CI/CD"
+      }
     },
     {
       "slug": "ai-engineer",
@@ -59,9 +71,23 @@
           "title": "AI Engineer",
           "files": {
             "en": "/resumes/ai-engineer.pdf",
-            "fr": null
+            "fr": "/resumes/ai-engineer-fr.pdf"
+          },
+          "fr": {
+            "title": "Ingénieur IA"
           }
         }
+      ],
+      "fr": {
+        "name": "Ingénieur IA & Ingénieur IA Générative",
+        "headline": "Ingénieur IA | Workflows LLM, Systèmes Agentiques & LLM Ops",
+        "summary": "Ingénieur IA spécialisé en IA générative appliquée : orchestration de workflows LLM complexes, systèmes multi-agents avec appels d'outils, et LLM Ops (évaluation, observabilité, garde-fous). Pratique de Google ADK, 98 outils exposés via MCP avec garde-fous, proxy LiteLLM, serving local Ollama et évaluation fondée sur les trajectoires.",
+        "keywords": "Ingénieur IA, IA Générative, LLM, LLM Ops, Agents, Systèmes Multi-Agents, Workflows Agentiques, Google ADK, MCP, Appels d'Outils, LiteLLM, Ollama, Prompt Engineering, Garde-fous, RAG, Base Vectorielle, Évaluation de Modèles, Benchmarks par Trajectoires, Streaming, Python, TypeScript"
+      },
+      "projectOverrides": [
+        "multilayer-perceptron",
+        "churn-prediction",
+        "tweets-sentiment-analysis"
       ]
     },
     {
@@ -78,7 +104,10 @@
           "title": "Machine Learning Engineer",
           "files": {
             "en": "/resumes/ml-engineer.pdf",
-            "fr": null
+            "fr": "/resumes/ml-engineer-fr.pdf"
+          },
+          "fr": {
+            "title": "Ingénieur Machine Learning"
           }
         },
         {
@@ -86,10 +115,19 @@
           "title": "Data Scientist",
           "files": {
             "en": "/resumes/data-scientist.pdf",
-            "fr": null
+            "fr": "/resumes/data-scientist-fr.pdf"
+          },
+          "fr": {
+            "title": "Data Scientist"
           }
         }
-      ]
+      ],
+      "fr": {
+        "name": "Ingénieur Machine Learning (ML)",
+        "headline": "Ingénieur Machine Learning | MLOps en Production, Serving & Scalabilité",
+        "summary": "Ingénieur ML orienté systèmes ML de production : pipelines MLOps avec Kubernetes, Docker et boucles automatisées d'entraînement/évaluation, et modèles capables de tenir la charge. Implémentation from scratch de réseaux de neurones (rétropropagation, SGD, Adam), microservices d'inférence Kafka sans état, et harnais d'évaluation qui valident les releases modèles.",
+        "keywords": "Ingénieur ML, MLOps, Kubernetes, Docker, MLflow, Model Serving, Scalabilité, Pipelines d'Entraînement, Rétropropagation, SGD, Adam, Réseaux de Neurones, Kafka, Redis, Services Sans État, Python, Rust, Évaluation de Modèles, CI/CD, Prometheus"
+      }
     },
     {
       "slug": "ai-security",
@@ -105,10 +143,19 @@
           "title": "AI Security Engineer",
           "files": {
             "en": "/resumes/ai-security.pdf",
-            "fr": null
+            "fr": "/resumes/ai-security-fr.pdf"
+          },
+          "fr": {
+            "title": "Ingénieur Sécurité IA"
           }
         }
-      ]
+      ],
+      "fr": {
+        "name": "Ingénieur Sécurité IA",
+        "headline": "Ingénieur Sécurité IA | Sécurisation des Systèmes LLM & Agentiques",
+        "summary": "Ingénieur sécurité IA dédié à la sûreté des systèmes automatisés : protection des données, réduction des vulnérabilités d'injection de prompt et d'abus d'outils, et conformité des pipelines LLM. Pratique des garde-fous anti-hallucination pour ~98 outils MCP, flux OAuth2/JWT, analyse de SPOF pour la résilience, et pratiques OWASP Top 10 appliquées à l'IA.",
+        "keywords": "Sécurité IA, Injection de Prompt, Sécurité LLM, Garde-fous, Protection des Données, Conformité, OWASP Top 10, OAuth2, JWT, Threat Modeling, SPOF, Résilience, MCP, Abus d'Outils, Adversarial, Vie Privée, Systèmes Automatisés"
+      }
     },
     {
       "slug": "data-engineer",
@@ -124,10 +171,19 @@
           "title": "Data Engineer",
           "files": {
             "en": "/resumes/data-engineer.pdf",
-            "fr": null
+            "fr": "/resumes/data-engineer-fr.pdf"
+          },
+          "fr": {
+            "title": "Ingénieur Data"
           }
         }
-      ]
+      ],
+      "fr": {
+        "name": "Ingénieur Data",
+        "headline": "Ingénieur Data | Pipelines Automatisés pour Charges Massives",
+        "summary": "Ingénieur data construisant des pipelines automatisés pour déplacer des volumes massifs de données de façon fiable : ingestion/streaming Kafka, consommateurs Python sans état, cache Redis et couches de stockage optimisées pour les requêtes. Expérience d'ingestion de flux capteurs industriels haute fréquence (MQTT) et d'optimisation de schémas relationnels sous tableaux de bord de production.",
+        "keywords": "Ingénieur Data, Kafka, Spark, Snowflake, Pipelines, Streaming, ETL, ELT, MQTT, Télémétrie, Ingestion, Redis, Cache, PostgreSQL, MySQL, Optimisation SQL, Sans État, Traitement Batch, Modélisation de Données"
+      }
     },
     {
       "slug": "ai-db-architect",
@@ -143,10 +199,19 @@
           "title": "AI Data Architect",
           "files": {
             "en": "/resumes/ai-db-architect.pdf",
-            "fr": null
+            "fr": "/resumes/ai-db-architect-fr.pdf"
+          },
+          "fr": {
+            "title": "Architecte de Données IA"
           }
         }
-      ]
+      ],
+      "fr": {
+        "name": "Architecte de Données IA",
+        "headline": "Architecte de Données IA | Infrastructure Vectorielle, Sémantique & Agents",
+        "summary": "Architecte concevant le socle informationnel des agents IA autonomes : bases vectorielles, couches sémantiques et graphes de connaissances pour la récupération. Combine expertise en architecture distribuée (conception événementielle, jumeaux numériques, analyse de tolérance aux pannes) et conception pratique de retrieval vectoriel pour systèmes agentiques.",
+        "keywords": "Architecte de Données IA, Architecte Base de Données, Infrastructure IA, Base Vectorielle, Couche Sémantique, Graphes de Connaissances, Architecture RAG, Recherche d'Information, Systèmes Distribués, Conception de Systèmes, Architecture Événementielle, Microservices, Jumeau Numérique, Scalabilité, Tolérance aux Pannes, Pinecone, Embeddings, Conception de Schémas"
+      }
     },
     {
       "slug": "computer-vision",
@@ -162,10 +227,19 @@
           "title": "Computer Vision Engineer",
           "files": {
             "en": "/resumes/computer-vision.pdf",
-            "fr": null
+            "fr": "/resumes/computer-vision-fr.pdf"
+          },
+          "fr": {
+            "title": "Ingénieur Vision par Ordinateur"
           }
         }
-      ]
+      ],
+      "fr": {
+        "name": "Spécialiste Vision par Ordinateur",
+        "headline": "Ingénieur Vision par Ordinateur | Classification d'Images, Perception & Spatial Computing",
+        "summary": "Spécialiste vision par ordinateur appliquant l'intelligence image à des domaines concrets : pipeline de classification de maladies de plantes (analyse de dataset, augmentation, extraction de caractéristiques, > 90 % de précision), suivi de trajectoire par fusion de capteurs pour systèmes autonomes, et classification EEG d'imagerie motrice. Construit des pipelines de perception from first principles et les valide par des métriques rigoureuses.",
+        "keywords": "Vision par Ordinateur, Classification d'Images, Augmentation de Données, Transformation d'Images, Extraction de Caractéristiques, OpenCV, plantCV, Imagerie Médicale, IA Santé, Robotique Autonome, Spatial Computing, Fusion de Capteurs, Filtre de Kalman, EEG, Reconnaissance de Motifs, Python"
+      }
     },
     {
       "slug": "nlp",
@@ -181,10 +255,19 @@
           "title": "NLP Engineer",
           "files": {
             "en": "/resumes/nlp.pdf",
-            "fr": null
+            "fr": "/resumes/nlp-fr.pdf"
+          },
+          "fr": {
+            "title": "Ingénieur NLP"
           }
         }
-      ]
+      ],
+      "fr": {
+        "name": "Spécialiste NLP",
+        "headline": "Ingénieur NLP | Systèmes de Langage, Transformers & LLM Appliqués",
+        "summary": "Spécialiste NLP construisant des systèmes de langage de bout en bout : classification de sentiment de tweets dépassant 0,832 de précision avec bag-of-words/TF-IDF et n-grammes, classifieurs d'intention BERT/RNN/LSTM pour chatbots avec gestion de fallback, et RAG avec re-ranking BM25 sur index vectoriel. Solide base en NLP classique (stemming, lemmatisation, word2vec, similarité cosinus) en pont vers les transformers et workflows LLM modernes.",
+        "keywords": "NLP, Traitement du Langage Naturel, BERT, Transformers, RNN, LSTM, Analyse de Sentiment, Classification d'Intention, TF-IDF, BM25, Word2Vec, Stemming, Lemmatisation, N-grammes, Similarité Cosinus, RAG, Retrieval Augmented Generation, Embeddings, Chatbots, Modèles de Langage"
+      }
     },
     {
       "slug": "research-scientist",
@@ -200,10 +283,19 @@
           "title": "AI Research Scientist",
           "files": {
             "en": "/resumes/research-scientist.pdf",
-            "fr": null
+            "fr": "/resumes/research-scientist-fr.pdf"
+          },
+          "fr": {
+            "title": "Chercheur en IA"
           }
         }
-      ]
+      ],
+      "fr": {
+        "name": "Chercheur en IA",
+        "headline": "Chercheur en IA | Architectures Neuronales & Systèmes d'Apprentissage",
+        "summary": "Ingénieur orienté recherche étudiant les architectures neuronales et la dynamique d'apprentissage from first principles : implémentation de perceptrons multicouches avec rétropropagation, SGD et Adam from scratch en Rust, étude du comportement des optimiseurs, early stopping et diagnostics par courbes d'apprentissage. Solide base en méthodes de recherche sur les systèmes distribués — formulation d'hypothèses, conception d'expériences et mesure du comportement des agents au niveau des trajectoires.",
+        "keywords": "Chercheur, Architectures Neuronales, Rétropropagation, Optimiseurs, SGD, Adam, Dynamique d'Apprentissage, Conception d'Expériences, Évaluation de Modèles, Benchmarks par Trajectoires, Rust, Python, Méthode Scientifique, Ablation, Courbes d'Apprentissage, Deep Learning"
+      }
     }
   ]
 }

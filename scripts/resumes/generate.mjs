@@ -1,5 +1,6 @@
-// Generates one LaTeX resume per role from src/resumes/_base.tex + src/data/roles.json
-// + validated DONE projects from src/data/projects.md + validated awards from src/data/awards.md.
+// Generates one LaTeX resume per role per language from src/resumes/_base.tex
+// (+ _base-fr.tex) + src/data/roles.json + validated DONE projects from
+// src/data/projects.md + validated awards from src/data/awards.md.
 //
 // Injection rules (see AGENTS.md "Resume-per-role state"):
 //   - status: validated AND done: true AND kind: project AND role score >= 7
@@ -18,7 +19,6 @@ const roles = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src", "data",
 const generalGroupSlug = "software-engineering";
 const projects = parseProjects();
 const awards = parseAwards().filter((a) => a.status === "validated");
-const base = fs.readFileSync(path.join(process.cwd(), "src", "resumes", "_base.tex"), "utf-8");
 
 const esc = (s) => {
   // Transliterate characters pdflatex (T1/utf8 inputenc) cannot typeset.
@@ -31,14 +31,53 @@ const esc = (s) => {
     .replace(/[~^]/g, "");
 };
 
-// The name line and the headline position inside the \begin{center} block.
-// The headline (after the LARGE name line) is rendered from the role's headline
-// first segment; the line ends with a LaTeX linebreak "\\[1.5pt]".
 const nameLineRe = /(  \{\\LARGE\\bfseries\\color\{accent\} Samy Tamim\}\\\\\[1\.5pt\]\n)(  \{\\small [^\n]*\}\\\\\[1\.5pt\]\n)?/;
-const summaryRe = /(\\section\{Professional Summary\}\n)[\s\S]*?(?=% ── Work Experience|\\section\{Work Experience\})/;
-const projectsRe = /(\\section\{Projects\}\n)[\s\S]*?(\\section\{Technical Skills\})/;
-// Matches either the section form or the compact inline form.
-const awardsRe = /(% ── Certifications ─[^\n]*\n[\s\S]*?(?=% ── (?:Projects|Projets)|\\section\{(?:Projects|Projets|Technical Skills|Compétences)\}|\\end\{document\})|(?:\\vspace\{0\.18em\}\n)?\\noindent\{\\footnotesize \\textbf\{Certification[^}]*:\}[\s\S]*?(?=% ── (?:Projects|Projets)|\\section\{(?:Projects|Projets)\}|\\end\{document\}))/;
+
+const LANGS = {
+  en: {
+    suffix: "",
+    base: "src/resumes/_base.tex",
+    generalSource: "resume/resume.tex",
+    summaryRe: /(\\section\{Professional Summary\}\n)[\s\S]*?(?=% ── Work Experience|\\section\{Work Experience\})/,
+    projectsRe: /(\\section\{Projects\}\n)[\s\S]*?(\\section\{Technical Skills\})/,
+    awardsRe: /(% ── Certifications ─[^\n]*\n[\s\S]*?(?=% ── (?:Projects|Projets)|\\section\{(?:Projects|Projets|Technical Skills|Compétences)\}|\\end\{document\})|(?:\\vspace\{0\.18em\}\n)?\\noindent\{\\footnotesize \\textbf\{Certification[^}]*:\}[\s\S]*?(?=% ── (?:Projects|Projets)|\\section\{(?:Projects|Projets)\}|\\end\{document\}))/,
+    awardsHeading: "Certifications",
+    projectsComment: "% Auto-generated from src/data/projects.md (validated + done, score >= 7)",
+    projectGap: "0.40em",
+    labelPdfTitle: (title) => `Samy Tamim - ${title} Resume`,
+    pick: (role) => ({
+      name: role.name,
+      headline: role.headline,
+      summary: role.summary,
+      keywords: role.keywords,
+    }),
+    pickLabelTitle: (label) => label.title,
+    bullets: (p) => p.bullets,
+  },
+  fr: {
+    suffix: "-fr",
+    base: "src/resumes/_base-fr.tex",
+    generalSource: "resume/resume-fr.tex",
+    summaryRe: /(\\section\{Résumé professionnel\}\n)[\s\S]*?(?=% ── Expérience|\\section\{Expérience professionnelle\})/,
+    projectsRe: /(\\section\{Projets\}\n)[\s\S]*?(\\section\{Compétences techniques\})/,
+    awardsRe: /(% ── Certifications ─[^\n]*\n[\s\S]*?(?=% ── (?:Projets|Projects)|\\section\{(?:Projets|Projects|Compétences techniques|Technical Skills)\}|\\end\{document\})|(?:\\vspace\{0\.18em\}\n)?\\noindent\{\\footnotesize \\textbf\{Certification[^}]*:\}[\s\S]*?(?=% ── (?:Projets|Projects)|\\section\{(?:Projets|Projects)\}|\\end\{document\}))/,
+    awardsHeading: "Certifications",
+    projectsComment: "% Généré automatiquement depuis src/data/projects.md (validated + done, score >= 7)",
+    projectGap: "0.10em",
+    labelPdfTitle: (title) => `Samy Tamim - CV ${title}`,
+    pick: (role) => {
+      const fr = role.fr || {};
+      return {
+        name: fr.name || role.name,
+        headline: fr.headline || role.headline,
+        summary: fr.summary || role.summary,
+        keywords: fr.keywords || role.keywords,
+      };
+    },
+    pickLabelTitle: (label) => (label.fr && label.fr.title) || label.title,
+    bullets: (p) => (p.bullets_fr && p.bullets_fr.length ? p.bullets_fr : p.bullets),
+  },
+};
 
 function awardEntry(a) {
   const name = a.link ? `\\href{${a.link}}{\\textbf{${esc(a.name)}}}` : `\\textbf{${esc(a.name)}}`;
@@ -46,14 +85,14 @@ function awardEntry(a) {
   return `\\noindent{\\footnotesize ${name}${issuer} \\hfill \\textbf{${esc(a.date)}}}`;
 }
 
-function awardsSection() {
+function awardsSection(lang) {
   if (awards.length === 0) return "";
   const body = awards.map(awardEntry).join("\\\\[1pt]\n");
-  return `% ── Certifications ───────────────────────────────────────────────────────────\n\\section{Certifications}\n${body}\n\n`;
+  return `% ── Certifications ───────────────────────────────────────────────────────────\n\\section{${lang.awardsHeading}}\n${body}\n\n`;
 }
 
-function projectEntry(p) {
-  const bullets = p.bullets.map((b) => `  \\item ${esc(b)}`).join("\n");
+function projectEntry(p, lang) {
+  const bullets = lang.bullets(p).map((b) => `  \\item ${esc(b)}`).join("\n");
   const date = p.date || "—";
   // Trailing \\ forces the stack line below the title/date line (like the base resume).
   const link = p.link
@@ -68,67 +107,88 @@ function projectEntry(p) {
   ].join("\n");
 }
 
-const baseRoles = roles.filter((r) => r.slug !== generalGroupSlug);
+for (const [langCode, lang] of Object.entries(LANGS)) {
+  const base = fs.readFileSync(path.join(process.cwd(), lang.base), "utf-8");
+  const baseRoles = roles.filter((r) => r.slug !== generalGroupSlug);
 
-for (const role of baseRoles) {
-  let tex = base;
+  for (const role of baseRoles) {
+    let tex = base;
+    const meta = lang.pick(role);
 
-  // Headline: render ONLY the first segment of the role headline (before the pipe).
-  // e.g. "AI Engineer | LLM Workflows, Agentic Systems & LLM Ops" -> "AI Engineer"
-  const title = role.headline.split("|")[0].trim();
-  tex = tex.replace(nameLineRe, `$1  {\\small ${esc(title)}}\\\\[1.5pt]\n`);
-  tex = tex.replace(summaryRe, (m, head) => `${head}${esc(role.summary)}\n\n`);
-  tex = tex.replace(/pdfsubject=\{[^}]*\}/, `pdfsubject={${role.name}}`);
-  tex = tex.replace(/pdfkeywords=\{[^}]*\}/, `pdfkeywords={${role.keywords}}`);
+    // Headline: render ONLY the first segment of the role headline (before the pipe).
+    const title = meta.headline.split("|")[0].trim();
+    tex = tex.replace(nameLineRe, `$1  {\\small ${esc(title)}}\\\\[1.5pt]\n`);
+    tex = tex.replace(lang.summaryRe, (m, head) => `${head}${esc(meta.summary)}\n\n`);
+    tex = tex.replace(/pdfsubject=\{[^}]*\}/, `pdfsubject={${langCode === "fr" ? esc(meta.name) : meta.name}}`);
+    tex = tex.replace(/pdfkeywords=\{[^}]*\}/, `pdfkeywords={${meta.keywords}}`);
 
-  // Awards/certifications: data-driven from src/data/awards.md (validated only).
-  const aSec = awardsSection();
-  if (awardsRe.test(tex)) {
-    tex = tex.replace(awardsRe, aSec);
-  } else if (aSec) {
-    tex = tex.replace(/(% ── Projects ─|% ── Projets ─|\\section\{Projects\}|\\section\{Projets\})/, `${aSec}$1`);
+    // Awards/certifications: data-driven from src/data/awards.md (validated only).
+    const aSec = awardsSection(lang);
+    if (lang.awardsRe.test(tex)) {
+      tex = tex.replace(lang.awardsRe, aSec);
+    } else if (aSec) {
+      tex = tex.replace(/(% ── Projects ─|% ── Projets ─|\\section\{Projects\}|\\section\{Projets\})/, `${aSec}$1`);
+    }
+
+    // Explicit curation for roles where rank-normalized similarity over-rates
+    // generic backend/web work over the completed AI projects (see
+    // role.projectOverrides in src/data/roles.json). Overrides still pass the
+    // same validated + done + kind gates; no undone project can be injected.
+    const eligible = projects.filter((p) => p.kind === "project" && p.status === "validated" && p.done === true);
+    const validated = (role.projectOverrides
+      ? role.projectOverrides
+          .map((slug) => eligible.find((p) => p.slug === slug))
+          .filter(Boolean)
+      : eligible
+          .filter((p) => (p.scores[role.slug] ?? 0) >= 7)
+          .sort((a, b) =>
+            (b.scores[role.slug] ?? 0) - (a.scores[role.slug] ?? 0) ||
+            (b.date || "").localeCompare(a.date || "") ||
+            a.slug.localeCompare(b.slug),
+          )
+    ).slice(0, 3).map((p) => ({ ...p, bullets: lang.bullets(p).slice(0, 2) }));
+
+    if (validated.length > 0) {
+      const body = validated.map((p) => projectEntry(p, lang)).join(`\n\n\\vspace{${lang.projectGap}}\n\n`);
+      const provenance = role.projectOverrides
+        ? (langCode === "fr"
+          ? "% Sélection explicite (role.projectOverrides) depuis src/data/projects.md (validated + done)"
+          : "% Curated selection (role.projectOverrides) from src/data/projects.md (validated + done)")
+        : lang.projectsComment;
+      tex = tex.replace(lang.projectsRe, (m, head, tail) => `${head}${provenance}\n${body}\n\n${tail}`);
+    }
+
+    const outName = `${role.slug}${lang.suffix}.tex`;
+    fs.writeFileSync(path.join(process.cwd(), "src", "resumes", outName), tex);
+    console.log(
+      `src/resumes/${outName}  (projects injected: ${validated.length ? validated.map((p) => p.slug).join(", ") : "none — done-gate kept base projects"})`,
+    );
   }
 
-  const validated = projects
-    .filter((p) => p.kind === "project" && p.status === "validated" && p.done === true && (p.scores[role.slug] ?? 0) >= 7)
-    .sort((a, b) =>
-      (b.scores[role.slug] ?? 0) - (a.scores[role.slug] ?? 0) ||
-      (b.date || "").localeCompare(a.date || "") ||
-      a.slug.localeCompare(b.slug),
-    )
-    .slice(0, 3)
-    .map((p) => ({ ...p, bullets: p.bullets.slice(0, 2) }));
+  // Labels within a role group share the exact same resume content; only the
+  // visible title line and PDF metadata title/subject change.
+  for (const group of roles) {
+    const labels = group.labels || [];
+    const meta = lang.pick(group);
+    for (const label of labels) {
+      // The default resume pair (resume.tex / resume-fr.tex) is hand-maintained.
+      if (group.slug === generalGroupSlug && label.slug === "software-engineer") continue;
+      const baseTitle = meta.headline ? meta.headline.split("|")[0].trim() : "";
+      const labelTitle = lang.pickLabelTitle(label);
+      if (group.slug !== generalGroupSlug && label.slug === group.slug && labelTitle === baseTitle) continue;
 
-  if (validated.length > 0) {
-    const body = validated.map(projectEntry).join("\n\n\\vspace{0.40em}\n\n");
-    tex = tex.replace(projectsRe, (m, head, tail) => `${head}% Auto-generated from src/data/projects.md (validated + done, score >= 7)\n${body}\n\n${tail}`);
-  }
+      const source = group.slug === generalGroupSlug
+        ? path.join(process.cwd(), lang.generalSource)
+        : path.join(process.cwd(), "src", "resumes", `${group.slug}${lang.suffix}.tex`);
+      if (!fs.existsSync(source)) throw new Error(`Missing source for label ${label.slug} (${langCode}): ${source}`);
 
-  fs.writeFileSync(path.join(process.cwd(), "src", "resumes", `${role.slug}.tex`), tex);
-  console.log(
-    `src/resumes/${role.slug}.tex  (projects injected: ${validated.length ? validated.map((p) => p.slug).join(", ") : "none — done-gate kept base projects"})`,
-  );
-}
-
-// Labels within a role group share the exact same resume content; only the
-// visible title line and PDF metadata title/subject change.
-for (const group of roles) {
-  const labels = group.labels || [];
-  for (const label of labels) {
-    if (group.slug === generalGroupSlug && label.slug === "software-engineer") continue; // uses resume.pdf
-    const baseTitle = group.headline ? group.headline.split("|")[0].trim() : "";
-    if (group.slug !== generalGroupSlug && label.slug === group.slug && label.title === baseTitle) continue;
-
-    const source = group.slug === generalGroupSlug
-      ? path.join(process.cwd(), "resume", "resume.tex")
-      : path.join(process.cwd(), "src", "resumes", `${group.slug}.tex`);
-    if (!fs.existsSync(source)) throw new Error(`Missing source for label ${label.slug}: ${source}`);
-
-    let tex = fs.readFileSync(source, "utf-8");
-    tex = tex.replace(nameLineRe, `$1  {\\small ${esc(label.title)}}\\\\[1.5pt]\n`);
-    tex = tex.replace(/pdftitle=\{[^}]*\}/, `pdftitle={Samy Tamim - ${esc(label.title)} Resume}`);
-    tex = tex.replace(/pdfsubject=\{[^}]*\}/, `pdfsubject={${esc(label.title)}}`);
-    fs.writeFileSync(path.join(process.cwd(), "src", "resumes", `${label.slug}.tex`), tex);
-    console.log(`src/resumes/${label.slug}.tex  (label "${label.title}", same content as ${group.slug})`);
+      let tex = fs.readFileSync(source, "utf-8");
+      tex = tex.replace(nameLineRe, `$1  {\\small ${esc(labelTitle)}}\\\\[1.5pt]\n`);
+      tex = tex.replace(/pdftitle=\{[^}]*\}/, `pdftitle={${esc(lang.labelPdfTitle(labelTitle))}}`);
+      tex = tex.replace(/pdfsubject=\{[^}]*\}/, `pdfsubject={${esc(labelTitle)}}`);
+      const outName = `${label.slug}${lang.suffix}.tex`;
+      fs.writeFileSync(path.join(process.cwd(), "src", "resumes", outName), tex);
+      console.log(`src/resumes/${outName}  (label "${labelTitle}", same content as ${group.slug})`);
+    }
   }
 }

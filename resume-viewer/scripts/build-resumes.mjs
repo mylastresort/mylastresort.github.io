@@ -1,6 +1,7 @@
 // Builds the same resumes as the first app and stages their PDFs in this app's
 // public/ directory so Astro serves them at /resume.pdf, /resume-fr.pdf and
-// /resumes/<role>.pdf (both in dev and in the static dist/ output).
+// /resumes/<role>.pdf + /resumes/<role>-fr.pdf (both in dev and in the static
+// dist/ output).
 //
 // When pdflatex is available (local builds), regenerate the PDFs through the
 // main app's scripts first. On hosts without TeX Live, fall back to the

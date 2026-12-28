@@ -203,6 +203,11 @@
   - Implemented six image augmentation techniques (flip, rotate, skew, shear, crop, distortion) to balance the dataset.
   - Applied six feature-extraction transformations including Gaussian blur, masks, pseudolandmarks, and color histograms.
   - Trained and validated a disease classifier reaching above 90% accuracy on 100+ validation images.
+- bullets_fr:
+  - Développement d'un analyseur de distribution produisant des diagrammes circulaires et à barres par type de plante et catégorie de maladie.
+  - Implémentation de six techniques d'augmentation d'images (retournement, rotation, cisaillement, recadrage, distorsion) pour équilibrer le jeu de données.
+  - Application de six transformations d'extraction de caractéristiques dont flou gaussien, masques, pseudo-repères et histogrammes de couleurs.
+  - Entraînement et validation d'un classifieur de maladies dépassant 90 % de précision sur plus de 100 images de validation.
 - scores:
   - ai-engineer: 3
   - ml-engineer: 6
@@ -224,6 +229,9 @@
 - bullets:
   - Built a configurable MLP with backpropagation from scratch in Rust, driven by YAML training configs.
   - Implemented SGD and Adam optimizers, early stopping, and per-epoch metrics with learning-curve exports.
+- bullets_fr:
+  - Développement d'un MLP configurable avec rétropropagation de zéro en Rust, piloté par des configurations YAML.
+  - Implémentation des optimiseurs SGD et Adam, early stopping et métriques par époque avec courbes d'apprentissage.
 - scores:
   - ai-engineer: 5
   - ml-engineer: 10
@@ -246,6 +254,10 @@
   - Implemented process supervision starting jobs as child processes, tracking alive/dead state, and restarting per configurable policies (always, never, unexpected exits only).
   - Built hot-reloading configuration via SIGHUP applying program changes without disturbing unaffected processes.
   - Extended the Go client/server core with an internal queue handling 1,000+ async tasks/min, dead-letter queues, and automatic retries, shipped via Docker Compose with CI tests.
+- bullets_fr:
+  - Implémentation d'un superviseur de processus démarrant les tâches comme processus enfants, suivant l'état vivant/mort et redémarrant selon des politiques configurables (always, never, sorties inattendues uniquement).
+  - Configuration rechargée à chaud via SIGHUP, appliquant les changements de programmes sans perturber les processus non concernés.
+  - Extension du cœur client/serveur Go avec une file interne traitant plus de 1,000 tâches asynchrones/min, files dead-letter et reprises automatiques, livrée via Docker Compose avec tests CI.
 - scores:
   - ai-engineer: 8
   - ml-engineer: 5
@@ -292,6 +304,11 @@
   - Implemented a CSP-style dimensionality reduction algorithm integrated as a scikit-learn transformer via BaseEstimator and TransformerMixin.
   - Built a train/predict pipeline with cross-validation achieving over 60% mean accuracy on unseen subjects.
   - Delivered real-time streaming prediction on playback EEG chunks within a 2-second latency constraint.
+- bullets_fr:
+  - Analyse et visualisation de données EEG PhysioNet avec MNE, filtrage des signaux bruts et extraction de puissance fréquentielle par canal.
+  - Implémentation d'un algorithme de réduction de dimensionnalité de type CSP intégré comme transformateur scikit-learn via BaseEstimator et TransformerMixin.
+  - Construction d'un pipeline entraînement/prédiction avec validation croisée atteignant plus de 60 % de précision moyenne sur des sujets inédits.
+  - Prédiction en streaming temps réel sur des chunks EEG avec une contrainte de latence de 2 secondes.
 - scores:
   - ai-engineer: 4
   - ml-engineer: 6
@@ -382,6 +399,10 @@
   - Built a scalable Go backend with HLS streaming and optimized cache management for efficient video delivery.
   - Designed a PostgreSQL schema with query optimization and connection pooling for improved data retrieval performance.
   - Drove Agile delivery with 3 developers through sprint planning and daily stand-ups.
+- bullets_fr:
+  - Construction d'un backend Go scalable avec streaming HLS et gestion de cache optimisée pour une diffusion vidéo efficace.
+  - Conception d'un schéma PostgreSQL avec optimisation des requêtes et pool de connexions pour améliorer les performances d'accès aux données.
+  - Pilotage de la livraison Agile avec 3 développeurs via planification de sprints et daily stand-ups.
 - scores:
   - ai-engineer: 7
   - ml-engineer: 6
@@ -426,6 +447,9 @@
 - bullets:
   - Co-developed a real-time collaborative music platform for web/mobile: live voting, shared playlists, offline sync; OAuth2, JWT, rate limiting, Docker, CI/CD, Prometheus, Grafana.
   - 1,600 req/s (0 failures / 24k+ requests, 100 users); 20 concurrent editors, live playlist editing at <100 ms p95, no lost edits.
+- bullets_fr:
+  - Co-développé une plateforme musicale collaborative temps réel, web/mobile~: vote en direct, playlists partagées, synchro hors ligne~; OAuth2, JWT, rate limiting, Docker, CI/CD, Prometheus, Grafana.
+  - 1,600 req/s (0 échec / 24k+ requêtes, 100 utilisateurs)~; 20 éditeurs simultanés, édition live des playlists à <100 ms p95, aucune édition perdue.
 - scores:
   - ai-engineer: 9
   - ml-engineer: 5
@@ -515,6 +539,10 @@
   - Implemented vector and matrix addition, subtraction, scaling, linear combinations, and linear interpolation with O(n) complexity.
   - Built dot product, norms, angle cosine, and cross product without any math library.
   - Implemented matrix multiplication, trace, transpose, row-echelon form, determinant, inverse, and rank, generically over a scalar field type.
+- bullets_fr:
+  - Implémentation de l'addition, la soustraction, la mise à l'échelle, les combinaisons linéaires et l'interpolation linéaire de vecteurs et matrices en O(n).
+  - Construction du produit scalaire, des normes, du cosinus d'angle et du produit vectoriel sans bibliothèque mathématique.
+  - Implémentation du produit matriciel, de la trace, de la transposition, de la forme échelonnée, du déterminant, de l'inverse et du rang de façon générique sur un type de corps scalaire.
 - scores:
   - ai-engineer: 4
   - ml-engineer: 5
@@ -584,6 +612,11 @@
   - Solved churn with MLPClassifier (scikit-learn), Keras, and raw TensorFlow, using dropout for regularization.
   - Reimplemented the best architecture from scratch in NumPy with matrix-based forward and backward propagation.
   - Preprocessed anomalies, missing values, and engineered features, reaching AUC ≥ 0.8183 with a results comparison table.
+- bullets_fr:
+  - Établissement de baselines (classifieur naïf et forêt aléatoire) avec recherche sur grille des hyperparamètres et division stratifiée entraînement/test.
+  - Résolution du churn avec MLPClassifier (scikit-learn), Keras et TensorFlow brut, avec dropout pour la régularisation.
+  - Réimplémentation de la meilleure architecture de zéro en NumPy avec propagation avant et arrière matricielle.
+  - Prétraitement des anomalies, valeurs manquantes et ingénierie de caractéristiques, atteignant une AUC ≥ 0,8183 avec tableau comparatif des résultats.
 - scores:
   - ai-engineer: 4
   - ml-engineer: 9
@@ -608,6 +641,11 @@
   - Created 50-track themed collections using keyword matching, word2vec similarity, and classification.
   - Delivered user-to-user and item-to-item collaborative filtering with train/test splits evaluated by precision@k.
   - Organized all five recommenders into classes and a script producing artist and title recommendation dataframes.
+- bullets_fr:
+  - Construction de classements non personnalisés des 250 morceaux les plus écoutés et du top 100 par genre à partir des compteurs de lecture.
+  - Création de 50 collections thématiques de 50 morceaux par correspondance de mots-clés, similarité word2vec et classification.
+  - Implémentation d'un filtrage collaboratif utilisateur-à-utilisateur et article-à-article avec divisions entraînement/test évaluées par precision@k.
+  - Organisation des cinq recommandeurs en classes et script produisant des dataframes de recommandations d'artistes et de titres.
 - scores:
   - ai-engineer: 5
   - ml-engineer: 8
@@ -632,6 +670,11 @@
   - Found the top-10 most similar tweet pairs per preprocessing variant using cosine similarity.
   - Trained and compared multiple classifiers across differently preprocessed datasets with stratified splits.
   - Achieved accuracy ≥ 0.832 on the test set, with word2vec embeddings explored in the bonus.
+- bullets_fr:
+  - Vectorisation des tweets par bag-of-words et TFIDF avec stemming, lemmatisation, suppression des stop-words et n-grammes.
+  - Identification des 10 paires de tweets les plus similaires par variante de prétraitement à l'aide de la similarité cosinus.
+  - Entraînement et comparaison de plusieurs classifieurs sur des jeux prétraités différemment avec divisions stratifiées.
+  - Précision ≥ 0,832 sur le jeu de test, avec exploration des embeddings word2vec en bonus.
 - scores:
   - ai-engineer: 4
   - ml-engineer: 6
@@ -747,6 +790,10 @@
   - Implemented a single-tape Turing machine simulator in a purely functional style with immutable state transitions.
   - Parsed JSON machine descriptions (alphabet, states, initial/final states, transitions) and executed machines such as unary subtraction.
   - Packaged an OCaml Makefile that detects and installs missing libraries via OPAM for reproducible peer evaluation.
+- bullets_fr:
+  - Implémentation d'un simulateur de machine de Turing à une bande en style purement fonctionnel avec transitions d'état immuables.
+  - Analyse de descriptions JSON de machines (alphabet, états, états initiaux/finaux, transitions) et exécution de machines comme la soustraction unaire.
+  - Conditionnement d'un Makefile OCaml détectant et installant les bibliothèques manquantes via OPAM pour une évaluation reproductible.
 - scores:
   - ai-engineer: 4
   - ml-engineer: 3
@@ -769,6 +816,10 @@
   - Provisioned two minimal Vagrant VMs running K3s in controller and agent modes with fixed private-network IPs and passwordless SSH.
   - Deployed three simple applications behind the K3s Ingress controller with hostname-based routing.
   - Set up a K3d cluster with Argo CD for declarative GitOps delivery of the applications.
+- bullets_fr:
+  - Provisionnement de deux machines virtuelles Vagrant minimales exécutant K3s en modes contrôleur et agent, avec IPs privées fixes et SSH sans mot de passe.
+  - Déploiement de trois applications simples derrière le contrôleur Ingress de K3s avec routage par nom d'hôte.
+  - Mise en place d'un cluster K3d avec Argo CD pour une livraison GitOps déclarative des applications.
 - scores:
   - ai-engineer: 5
   - ml-engineer: 4

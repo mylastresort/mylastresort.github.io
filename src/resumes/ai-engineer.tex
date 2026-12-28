@@ -139,30 +139,30 @@ AI engineer specializing in applied generative AI: orchestrating complex LLM wor
 
 % ── Projects ─────────────────────────────────────────────────────────────────
 \section{Projects}
-% Auto-generated from src/data/projects.md (validated + done, score >= 7)
-\entry{\href{https://music-room.samytamim.com/}{Music Room}}{2026-12-18}\\
-\subentry{TypeScript, NestJS, React Native, PostgreSQL, WebSockets, Docker, k6}{}
+% Curated selection (role.projectOverrides) from src/data/projects.md (validated + done)
+\entry{\href{https://github.com/mylastresort/multilayer-perceptron}{Multilayer Perceptron}}{2026-08-08}\\
+\subentry{Rust, Neural Networks, Backpropagation, SGD, Adam}{}
 \begin{itemize}
-  \item Co-developed a real-time collaborative music platform for web/mobile: live voting, shared playlists, offline sync; OAuth2, JWT, rate limiting, Docker, CI/CD, Prometheus, Grafana.
-  \item 1,600 req/s (0 failures / 24k+ requests, 100 users); 20 concurrent editors, live playlist editing at <100 ms p95, no lost edits.
+  \item Built a configurable MLP with backpropagation from scratch in Rust, driven by YAML training configs.
+  \item Implemented SGD and Adam optimizers, early stopping, and per-epoch metrics with learning-curve exports.
 \end{itemize}
 
 \vspace{0.40em}
 
-\entry{\href{https://github.com/mylastresort/taskmaster}{Job Control System}}{2026-08-29}\\
-\subentry{Go, Job Orchestration, Docker Compose, TOML}{}
+\entry{\href{https://github.com/mylastresort/churn}{Churn Prediction}}{2026-05-23}\\
+\subentry{Python, NumPy, pandas, scikit-learn, TensorFlow, Keras}{}
 \begin{itemize}
-  \item Implemented process supervision starting jobs as child processes, tracking alive/dead state, and restarting per configurable policies (always, never, unexpected exits only).
-  \item Built hot-reloading configuration via SIGHUP applying program changes without disturbing unaffected processes.
+  \item Established naive-classifier and random-forest baselines with grid-searched hyperparameters and stratified train/test splitting.
+  \item Solved churn with MLPClassifier (scikit-learn), Keras, and raw TensorFlow, using dropout for regularization.
 \end{itemize}
 
 \vspace{0.40em}
 
-\entry{\href{https://github.com/mylastresort/hypertube}{Hypertube Video Streaming Platform}}{2025-12-12}\\
-\subentry{Go, Next.js, PostgreSQL, Node.js, OAuth2, HLS}{}
+\entry{\href{https://github.com/mylastresort/tweets}{Tweets Sentiment Analysis}}{2025-12-30}\\
+\subentry{Python, NLTK, scikit-learn, pandas, NumPy}{}
 \begin{itemize}
-  \item Built a scalable Go backend with HLS streaming and optimized cache management for efficient video delivery.
-  \item Designed a PostgreSQL schema with query optimization and connection pooling for improved data retrieval performance.
+  \item Vectorized tweets via bag-of-words and TFIDF with stemming, lemmatization, stop-word removal, and n-grams.
+  \item Found the top-10 most similar tweet pairs per preprocessing variant using cosine similarity.
 \end{itemize}
 
 \section{Technical Skills}
