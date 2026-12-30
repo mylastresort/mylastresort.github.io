@@ -115,7 +115,7 @@
 % ── Summary ──────────────────────────────────────────────────────────────────
 \sectiongap
 \section{Professional Summary}
-ML engineer focused on production-grade ML systems: building MLOps pipelines with Kubernetes, Docker, and automated training/eval loops, and ensuring models scale under heavy user load. Hands-on implementing neural networks from scratch (backpropagation, SGD, Adam), stateless Kafka-based inference microservices, and evaluation harnesses that gate model releases.
+ML engineer focused on training pipelines and production serving: neural networks implemented from scratch (backpropagation, SGD, Adam), stateless Kafka/Python microservices with Redis caching, and evaluation harnesses that gate model releases. Combines first-principles modeling with deployment discipline (Docker, Kubernetes, CI/CD).
 
 % ── Work Experience ──────────────────────────────────────────────────────────
 \sectiongap
@@ -157,6 +157,15 @@ ML engineer focused on production-grade ML systems: building MLOps pipelines wit
 \sectiongap
 \section{Projects}
 % Auto-generated from src/data/projects.md (validated + done, score >= 7)
+\entry{\href{https://github.com/mylastresort/myspotify}{Myspotify}}{2026-08-18}\\
+\subentry{Python, pandas, NumPy, scikit-learn, gensim (word2vec)}{}
+\begin{itemize}
+  \item Built non-personalized top-250 overall and top-100-per-genre track charts from play-count data.
+  \item Created 50-track themed collections using keyword matching, word2vec similarity, and classification.
+\end{itemize}
+
+\vspace{0.40em}\entrygap
+
 \entry{\href{https://github.com/mylastresort/multilayer-perceptron}{Multilayer Perceptron}}{2026-08-08}\\
 \subentry{Rust, Neural Networks, Backpropagation, SGD, Adam}{}
 \begin{itemize}
@@ -171,15 +180,6 @@ ML engineer focused on production-grade ML systems: building MLOps pipelines wit
 \begin{itemize}
   \item Established naive-classifier and random-forest baselines with grid-searched hyperparameters and stratified train/test splitting.
   \item Solved churn with MLPClassifier (scikit-learn), Keras, and raw TensorFlow, using dropout for regularization.
-\end{itemize}
-
-\vspace{0.40em}\entrygap
-
-\entry{\href{https://github.com/mylastresort/myspotify}{Myspotify}}{2026-08-18}\\
-\subentry{Python, pandas, NumPy, scikit-learn, gensim (word2vec)}{}
-\begin{itemize}
-  \item Built non-personalized top-250 overall and top-100-per-genre track charts from play-count data.
-  \item Created 50-track themed collections using keyword matching, word2vec similarity, and classification.
 \end{itemize}
 
 \sectiongap

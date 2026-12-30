@@ -70,7 +70,7 @@
 % get more generous line spacing instead of a blank band at the bottom. The
 % stretchable gaps spread the remaining slack evenly across the page; they
 % collapse on dense resumes so the one-page rule holds.
-\newcommand{\resumeLead}{1.005}
+\newcommand{\resumeLead}{1.022}
 \newif\ifresumestretch
 \resumestretchtrue
 \AtBeginDocument{\renewcommand{\baselinestretch}{\resumeLead}\selectfont}
@@ -115,7 +115,7 @@
 % ── Summary ──────────────────────────────────────────────────────────────────
 \sectiongap
 \section{Professional Summary}
-Data engineer building automated pipelines that move massive volumes of data reliably: Kafka-based ingestion and streaming, stateless Python consumers, Redis caching, and query-optimized storage layers. Experienced ingesting high-frequency industrial sensor streams (MQTT) and optimizing relational schemas under real production dashboards.
+Data engineer designing automated ingestion and streaming pipelines for industrial telemetry: Kafka ingestion, stateless Python consumers, MQTT sensor streams, Redis caching, and query-optimized relational schemas supporting production dashboards.
 
 % ── Work Experience ──────────────────────────────────────────────────────────
 \sectiongap
@@ -157,15 +157,6 @@ Data engineer building automated pipelines that move massive volumes of data rel
 \sectiongap
 \section{Projects}
 % Auto-generated from src/data/projects.md (validated + done, score >= 7)
-\entry{\href{https://github.com/mylastresort/hypertube}{Hypertube Video Streaming Platform}}{2025-12-12}\\
-\subentry{Go, Next.js, PostgreSQL, Node.js, OAuth2, HLS}{}
-\begin{itemize}
-  \item Built a scalable Go backend with HLS streaming and optimized cache management for efficient video delivery.
-  \item Designed a PostgreSQL schema with query optimization and connection pooling for improved data retrieval performance.
-\end{itemize}
-
-\vspace{0.40em}\entrygap
-
 \entry{\href{https://music-room.samytamim.com/}{Music Room}}{2026-12-18}\\
 \subentry{TypeScript, NestJS, React Native, PostgreSQL, WebSockets, Docker, k6}{}
 \begin{itemize}
@@ -180,6 +171,15 @@ Data engineer building automated pipelines that move massive volumes of data rel
 \begin{itemize}
   \item Implemented process supervision starting jobs as child processes, tracking alive/dead state, and restarting per configurable policies (always, never, unexpected exits only).
   \item Built hot-reloading configuration via SIGHUP applying program changes without disturbing unaffected processes.
+\end{itemize}
+
+\vspace{0.40em}\entrygap
+
+\entry{\href{https://github.com/mylastresort/hypertube}{Hypertube Video Streaming Platform}}{2025-12-12}\\
+\subentry{Go, Next.js, PostgreSQL, Node.js, OAuth2, HLS}{}
+\begin{itemize}
+  \item Built a scalable Go backend with HLS streaming and optimized cache management for efficient video delivery.
+  \item Designed a PostgreSQL schema with query optimization and connection pooling for improved data retrieval performance.
 \end{itemize}
 
 \sectiongap

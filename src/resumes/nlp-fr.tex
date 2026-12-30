@@ -109,7 +109,7 @@
 % ── Résumé ───────────────────────────────────────────────────────────────────
 \sectiongap
 \section{Résumé professionnel}
-Spécialiste NLP construisant des systèmes de langage de bout en bout : classification de sentiment de tweets dépassant 0,832 de précision avec bag-of-words/TF-IDF et n-grammes, classifieurs d'intention BERT/RNN/LSTM pour chatbots avec gestion de fallback, et RAG avec re-ranking BM25 sur index vectoriel. Solide base en NLP classique (stemming, lemmatisation, word2vec, similarité cosinus) en pont vers les transformers et workflows LLM modernes.
+Ingénieur avec une expérience projet en NLP classique : classification de sentiment de tweets par bag-of-words, TF-IDF, stemming, lemmatisation et n-grammes atteignant au moins 0,832 de précision, ainsi qu'une exploration de word2vec et de la similarité cosinus. Base solide en vectorisation classique du texte, et non en systèmes NLP ou transformers de production.
 
 % ── Expérience ───────────────────────────────────────────────────────────────
 \sectiongap
@@ -150,17 +150,6 @@ Spécialiste NLP construisant des systèmes de langage de bout en bout : classif
 \sectiongap
 \section{Projets}
 % Généré automatiquement depuis src/data/projects.md (validated + done, score >= 7)
-\entry{\href{https://github.com/mylastresort/tweets}{Tweets Sentiment Analysis}}{2025-12-30}\\
-\subentry{Python, NLTK, scikit-learn, pandas, NumPy}{}
-\begin{itemize}
-  \item Vectorisation des tweets par bag-of-words et TFIDF avec stemming, lemmatisation, suppression des stop-words et n-grammes.
-  \item Identification des 10 paires de tweets les plus similaires par variante de prétraitement à l'aide de la similarité cosinus.
-  \item Entraînement et comparaison de plusieurs classifieurs sur des jeux prétraités différemment avec divisions stratifiées.
-  \item Précision >= 0,832 sur le jeu de test, avec exploration des embeddings word2vec en bonus.
-\end{itemize}
-
-\vspace{0.10em}\entrygap
-
 \entry{\href{https://github.com/mylastresort/myspotify}{Myspotify}}{2026-08-18}\\
 \subentry{Python, pandas, NumPy, scikit-learn, gensim (word2vec)}{}
 \begin{itemize}
@@ -168,6 +157,17 @@ Spécialiste NLP construisant des systèmes de langage de bout en bout : classif
   \item Création de 50 collections thématiques de 50 morceaux par correspondance de mots-clés, similarité word2vec et classification.
   \item Implémentation d'un filtrage collaboratif utilisateur-à-utilisateur et article-à-article avec divisions entraînement/test évaluées par precision@k.
   \item Organisation des cinq recommandeurs en classes et script produisant des dataframes de recommandations d'artistes et de titres.
+\end{itemize}
+
+\vspace{0.10em}\entrygap
+
+\entry{\href{https://github.com/mylastresort/tweets}{Tweets Sentiment Analysis}}{2025-12-30}\\
+\subentry{Python, NLTK, scikit-learn, pandas, NumPy}{}
+\begin{itemize}
+  \item Vectorisation des tweets par bag-of-words et TFIDF avec stemming, lemmatisation, suppression des stop-words et n-grammes.
+  \item Identification des 10 paires de tweets les plus similaires par variante de prétraitement à l'aide de la similarité cosinus.
+  \item Entraînement et comparaison de plusieurs classifieurs sur des jeux prétraités différemment avec divisions stratifiées.
+  \item Précision >= 0,832 sur le jeu de test, avec exploration des embeddings word2vec en bonus.
 \end{itemize}
 
 \vspace{0.10em}\entrygap

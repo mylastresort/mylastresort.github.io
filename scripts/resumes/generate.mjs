@@ -135,18 +135,22 @@ for (const [langCode, lang] of Object.entries(LANGS)) {
     // generic backend/web work over the completed AI projects (see
     // role.projectOverrides in src/data/roles.json). Overrides still pass the
     // same validated + done + kind gates; no undone project can be injected.
+    // All selected projects are ordered by finish date descending (most recent
+    // first), with role score then slug as tie-breakers.
     const eligible = projects.filter((p) => p.kind === "project" && p.status === "validated" && p.done === true);
+    const finishDate = (p) => (p.date || "").split(/\s*[–—]\s*/).pop().trim();
+    const byFinishDate = (a, b) =>
+      finishDate(b).localeCompare(finishDate(a)) ||
+      (b.scores[role.slug] ?? 0) - (a.scores[role.slug] ?? 0) ||
+      a.slug.localeCompare(b.slug);
     const validated = (role.projectOverrides
       ? role.projectOverrides
           .map((slug) => eligible.find((p) => p.slug === slug))
           .filter(Boolean)
+          .sort(byFinishDate)
       : eligible
           .filter((p) => (p.scores[role.slug] ?? 0) >= 7)
-          .sort((a, b) =>
-            (b.scores[role.slug] ?? 0) - (a.scores[role.slug] ?? 0) ||
-            (b.date || "").localeCompare(a.date || "") ||
-            a.slug.localeCompare(b.slug),
-          )
+          .sort(byFinishDate)
     ).slice(0, 3).map((p) => ({ ...p, bullets: lang.bullets(p).slice(0, 2) }));
 
     if (validated.length > 0) {

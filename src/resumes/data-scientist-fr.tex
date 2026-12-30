@@ -65,7 +65,7 @@
 % courts gagnent en interligne au lieu de laisser une bande vide en bas. Les
 % espaces extensibles répartissent le reste de la page ; ils se réduisent à zéro
 % sur les CV denses pour préserver la règle d'une seule page.
-\newcommand{\resumeLead}{0.858}
+\newcommand{\resumeLead}{0.872}
 \newif\ifresumestretch
 \resumestretchtrue
 \AtBeginDocument{\renewcommand{\baselinestretch}{\resumeLead}\selectfont}
@@ -109,7 +109,7 @@
 % ── Résumé ───────────────────────────────────────────────────────────────────
 \sectiongap
 \section{Résumé professionnel}
-Ingénieur ML orienté systèmes ML de production : pipelines MLOps avec Kubernetes, Docker et boucles automatisées d'entraînement/évaluation, et modèles capables de tenir la charge. Implémentation from scratch de réseaux de neurones (rétropropagation, SGD, Adam), microservices d'inférence Kafka sans état, et harnais d'évaluation qui valident les releases modèles.
+Ingénieur ML orienté pipelines d'entraînement et serving en production : réseaux de neurones implémentés from scratch (rétropropagation, SGD, Adam), microservices Kafka/Python sans état avec cache Redis, et harnais d'évaluation qui valident les releases de modèles. Combine modélisation from first principles et rigueur de déploiement (Docker, Kubernetes, CI/CD).
 
 % ── Expérience ───────────────────────────────────────────────────────────────
 \sectiongap
@@ -150,6 +150,17 @@ Ingénieur ML orienté systèmes ML de production : pipelines MLOps avec Kuberne
 \sectiongap
 \section{Projets}
 % Généré automatiquement depuis src/data/projects.md (validated + done, score >= 7)
+\entry{\href{https://github.com/mylastresort/myspotify}{Myspotify}}{2026-08-18}\\
+\subentry{Python, pandas, NumPy, scikit-learn, gensim (word2vec)}{}
+\begin{itemize}
+  \item Construction de classements non personnalisés des 250 morceaux les plus écoutés et du top 100 par genre à partir des compteurs de lecture.
+  \item Création de 50 collections thématiques de 50 morceaux par correspondance de mots-clés, similarité word2vec et classification.
+  \item Implémentation d'un filtrage collaboratif utilisateur-à-utilisateur et article-à-article avec divisions entraînement/test évaluées par precision@k.
+  \item Organisation des cinq recommandeurs en classes et script produisant des dataframes de recommandations d'artistes et de titres.
+\end{itemize}
+
+\vspace{0.10em}\entrygap
+
 \entry{\href{https://github.com/mylastresort/multilayer-perceptron}{Multilayer Perceptron}}{2026-08-08}\\
 \subentry{Rust, Neural Networks, Backpropagation, SGD, Adam}{}
 \begin{itemize}
@@ -166,17 +177,6 @@ Ingénieur ML orienté systèmes ML de production : pipelines MLOps avec Kuberne
   \item Résolution du churn avec MLPClassifier (scikit-learn), Keras et TensorFlow brut, avec dropout pour la régularisation.
   \item Réimplémentation de la meilleure architecture de zéro en NumPy avec propagation avant et arrière matricielle.
   \item Prétraitement des anomalies, valeurs manquantes et ingénierie de caractéristiques, atteignant une AUC >= 0,8183 avec tableau comparatif des résultats.
-\end{itemize}
-
-\vspace{0.10em}\entrygap
-
-\entry{\href{https://github.com/mylastresort/myspotify}{Myspotify}}{2026-08-18}\\
-\subentry{Python, pandas, NumPy, scikit-learn, gensim (word2vec)}{}
-\begin{itemize}
-  \item Construction de classements non personnalisés des 250 morceaux les plus écoutés et du top 100 par genre à partir des compteurs de lecture.
-  \item Création de 50 collections thématiques de 50 morceaux par correspondance de mots-clés, similarité word2vec et classification.
-  \item Implémentation d'un filtrage collaboratif utilisateur-à-utilisateur et article-à-article avec divisions entraînement/test évaluées par precision@k.
-  \item Organisation des cinq recommandeurs en classes et script produisant des dataframes de recommandations d'artistes et de titres.
 \end{itemize}
 
 \sectiongap

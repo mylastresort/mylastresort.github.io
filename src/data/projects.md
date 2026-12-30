@@ -30,6 +30,7 @@
   - nlp: 5
   - research-scientist: 4
   - full-stack: 4
+  - cpp-engineer: 2
 
 ## Datomic
 
@@ -54,6 +55,7 @@
   - nlp: 4
   - research-scientist: 4
   - full-stack: 4
+  - cpp-engineer: 2
 
 ## Inception-of-Context
 
@@ -78,6 +80,7 @@
   - nlp: 5
   - research-scientist: 3
   - full-stack: 6
+  - cpp-engineer: 2
 
 ## Inception-of-Wisdom
 
@@ -102,6 +105,7 @@
   - nlp: 5
   - research-scientist: 5
   - full-stack: 6
+  - cpp-engineer: 3
 
 ## RAG against the machine
 
@@ -126,6 +130,7 @@
   - nlp: 7
   - research-scientist: 3
   - full-stack: 4
+  - cpp-engineer: 2
 
 ## Digital Twin IoT Platform
 
@@ -150,6 +155,7 @@
   - nlp: 2
   - research-scientist: 3
   - full-stack: 6
+  - cpp-engineer: 4
 
 ## Multi-Agent IoT Operations Assistant
 
@@ -174,6 +180,7 @@
   - nlp: 4
   - research-scientist: 4
   - full-stack: 2
+  - cpp-engineer: 2
 
 ## Ship Movement Platform
 
@@ -197,6 +204,7 @@
   - nlp: 2
   - research-scientist: 4
   - full-stack: 9
+  - cpp-engineer: 2
 
 ## Leaffliction
 
@@ -227,6 +235,7 @@
   - nlp: 1
   - research-scientist: 4
   - full-stack: 1
+  - cpp-engineer: 2
 
 ## Multilayer Perceptron
 
@@ -252,6 +261,7 @@
   - nlp: 6
   - research-scientist: 10
   - full-stack: 1
+  - cpp-engineer: 6
 
 ## Job Control System
 
@@ -279,6 +289,7 @@
   - nlp: 1
   - research-scientist: 4
   - full-stack: 8
+  - cpp-engineer: 8
 
 ## Learn2Slither
 
@@ -302,6 +313,7 @@
   - nlp: 1
   - research-scientist: 4
   - full-stack: 1
+  - cpp-engineer: 2
 
 ## Total Perspective Vortex
 
@@ -332,6 +344,7 @@
   - nlp: 1
   - research-scientist: 6
   - full-stack: 1
+  - cpp-engineer: 2
 
 ## Ftl quantum
 
@@ -356,6 +369,7 @@
   - nlp: 1
   - research-scientist: 3
   - full-stack: 0
+  - cpp-engineer: 1
 
 ## Supercharge
 
@@ -380,7 +394,37 @@
   - nlp: 2
   - research-scientist: 4
   - full-stack: 8
+  - cpp-engineer: 2
 
+
+## Abstract Data
+
+- status: validated
+- done: true
+- kind: project
+- link: https://github.com/mylastresort/abstract_data
+- date: 2025-08-13
+- stack: C++, STL, Templates, Data Structures
+- summary: Re-implementation of core STL containers (sequence, associative, and adaptors) with iterators, allocators, and standard-compliant interfaces and complexity.
+- bullets:
+  - Re-implemented sequence containers (vector, list, deque) and container adaptors (stack, queue, priority_queue) with std::allocator and STL-compatible interfaces.
+  - Built associative containers (map, set, multimap, multiset) on a shared binary search tree, exposing full iterator systems and standard member/non-member overloads.
+  - Enforced ISO complexity guarantees and canonical constraints, validated against STL behavior and performance (within 20x).
+- bullets_fr:
+  - Ré-implémentation des conteneurs séquentiels (vector, list, deque) et des adaptateurs (stack, queue, priority_queue) avec std::allocator et interfaces compatibles STL.
+  - Construction des conteneurs associatifs (map, set, multimap, multiset) sur un arbre binaire de recherche partagé, avec itérateurs complets et surcharges membres/non-membres standard.
+  - Respect des garanties de complexité ISO et des contraintes canoniques, validé par comparaison de comportement et de performance avec la STL (dans un facteur 20x).
+- scores:
+  - ai-engineer: 2
+  - ml-engineer: 3
+  - ai-security: 3
+  - data-engineer: 4
+  - ai-db-architect: 4
+  - computer-vision: 1
+  - nlp: 1
+  - research-scientist: 3
+  - full-stack: 1
+  - cpp-engineer: 10
 ## ft kalman
 
 - status: validated
@@ -403,6 +447,7 @@
   - nlp: 1
   - research-scientist: 3
   - full-stack: 1
+  - cpp-engineer: 10
 
 ## Hypertube Video Streaming Platform
 
@@ -430,6 +475,7 @@
   - nlp: 1
   - research-scientist: 3
   - full-stack: 10
+  - cpp-engineer: 2
 
 ## Expert System
 
@@ -453,6 +499,7 @@
   - nlp: 4
   - research-scientist: 4
   - full-stack: 1
+  - cpp-engineer: 4
 
 ## Music Room
 
@@ -479,20 +526,25 @@
   - nlp: 2
   - research-scientist: 3
   - full-stack: 10
+  - cpp-engineer: 2
 
 ## Gomoku
 
 - status: validated
 - done: true
-- date: 2026-05-24
+- kind: project
 - link: https://github.com/mylastresort/gomoku
-- date:
-- stack: Minimax, game-tree search, GUI
-- summary: AI opponent for Gomoku on a 19x19 board with capture and double-three rules, using Minimax with a custom heuristic and a graphical interface.
+- date: 2026-09-29
+- stack: Python, Rust, Axum, Socket.IO, Next.js, TypeScript, Docker, Minimax, Alpha-Beta Pruning
+- summary: 19x19 Gomoku platform pairing a Python alpha-beta Minimax AI with a Rust Socket.IO game server enforcing capture and double-three rules, and a Next.js client shipped as a single container on Vercel.
 - bullets:
-  - Implemented a Minimax-based AI searching at least 10 levels deep that beats human players within a half-second average move time.
-  - Designed and tuned a custom heuristic evaluation function for terminal nodes in the game tree.
-  - Enforced full game rules including stone captures, endgame capture win conditions, and free-three/double-three move restrictions.
+  - Built a Python Minimax AI with alpha-beta pruning, iterative deepening, move ordering, and a transposition table under a 450 ms per-move budget (max depth 10), scored by a custom line-pattern and capture-count heuristic.
+  - Implemented 19x19 rules in both Python and Rust: two-stone captures, 10-capture wins, capture-breakable five-in-a-row, suicide prevention, and double-three restrictions unless the move captures.
+  - Shipped a Rust Axum/Socket.IO server with PvP, PvE and AI-vs-AI (EvE) modes, undo, move hints, capture counters and AI metrics, plus a Next.js client in one Docker container on Vercel.
+- bullets_fr:
+  - Construction d'une IA Python Minimax avec élagage alpha-bêta, approfondissement itératif, ordonnancement des coups et table de transposition sous un budget de 450 ms par coup (profondeur max 10), évaluée par une heuristique personnalisée de motifs de ligne et de captures.
+  - Implémentation des règles 19x19 en Python et en Rust : captures par paires, victoire à 10 captures, cinq alignés réfutables par capture, interdiction du suicide et restriction du double-trois sauf si le coup capture.
+  - Livraison d'un serveur Rust Axum/Socket.IO avec modes JvJ, JvIA et IA-vs-IA (EvE), annulation, indices de coup, compteurs de captures et métriques IA, ainsi qu'un client Next.js dans un unique conteneur Docker sur Vercel.
 - scores:
   - ai-engineer: 3
   - ml-engineer: 3
@@ -526,6 +578,7 @@
   - nlp: 4
   - research-scientist: 2
   - full-stack: 1
+  - cpp-engineer: 5
 
 ## Ready Set Boole
 
@@ -549,6 +602,7 @@
   - nlp: 4
   - research-scientist: 3
   - full-stack: 1
+  - cpp-engineer: 6
 
 ## Enter the Matrix
 
@@ -576,6 +630,7 @@
   - nlp: 2
   - research-scientist: 8
   - full-stack: 0
+  - cpp-engineer: 7
 
 ## krpsim
 
@@ -599,6 +654,7 @@
   - nlp: 3
   - research-scientist: 3
   - full-stack: 1
+  - cpp-engineer: 4
 
 ## Amazon Co-purchase
 
@@ -623,6 +679,7 @@
   - nlp: 5
   - research-scientist: 4
   - full-stack: 3
+  - cpp-engineer: 1
 
 ## Churn Prediction
 
@@ -653,6 +710,7 @@
   - nlp: 3
   - research-scientist: 9
   - full-stack: 1
+  - cpp-engineer: 1
 
 ## Myspotify
 
@@ -683,6 +741,7 @@
   - nlp: 8
   - research-scientist: 4
   - full-stack: 2
+  - cpp-engineer: 1
 
 ## Tweets Sentiment Analysis
 
@@ -713,6 +772,7 @@
   - nlp: 10
   - research-scientist: 3
   - full-stack: 1
+  - cpp-engineer: 1
 
 ## Uber Taxi Demand Forecast
 
@@ -737,6 +797,7 @@
   - nlp: 2
   - research-scientist: 3
   - full-stack: 2
+  - cpp-engineer: 1
 
 ## Understanding Customer
 
@@ -761,6 +822,7 @@
   - nlp: 9
   - research-scientist: 5
   - full-stack: 4
+  - cpp-engineer: 1
 
 ## DSLR (Data Science × Logistic Regression)
 
@@ -785,6 +847,7 @@
   - nlp: 2
   - research-scientist: 5
   - full-stack: 1
+  - cpp-engineer: 2
 
 ## ft_linear_regression
 
@@ -809,6 +872,7 @@
   - nlp: 1
   - research-scientist: 4
   - full-stack: 1
+  - cpp-engineer: 2
 
 ## ft_turing
 
@@ -837,6 +901,7 @@
   - nlp: 7
   - research-scientist: 5
   - full-stack: 1
+  - cpp-engineer: 3
 
 ## Inception-of-Things
 
@@ -864,3 +929,4 @@
   - nlp: 1
   - research-scientist: 2
   - full-stack: 6
+  - cpp-engineer: 3

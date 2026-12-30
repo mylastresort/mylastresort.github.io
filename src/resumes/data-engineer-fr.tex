@@ -65,7 +65,7 @@
 % courts gagnent en interligne au lieu de laisser une bande vide en bas. Les
 % espaces extensibles répartissent le reste de la page ; ils se réduisent à zéro
 % sur les CV denses pour préserver la règle d'une seule page.
-\newcommand{\resumeLead}{0.872}
+\newcommand{\resumeLead}{0.886}
 \newif\ifresumestretch
 \resumestretchtrue
 \AtBeginDocument{\renewcommand{\baselinestretch}{\resumeLead}\selectfont}
@@ -109,7 +109,7 @@
 % ── Résumé ───────────────────────────────────────────────────────────────────
 \sectiongap
 \section{Résumé professionnel}
-Ingénieur data construisant des pipelines automatisés pour déplacer des volumes massifs de données de façon fiable : ingestion/streaming Kafka, consommateurs Python sans état, cache Redis et couches de stockage optimisées pour les requêtes. Expérience d'ingestion de flux capteurs industriels haute fréquence (MQTT) et d'optimisation de schémas relationnels sous tableaux de bord de production.
+Ingénieur data concevant des pipelines automatisés d'ingestion et de streaming pour la télémétrie industrielle : ingestion Kafka, consommateurs Python sans état, flux capteurs MQTT, cache Redis et schémas relationnels optimisés pour les requêtes de tableaux de bord en production.
 
 % ── Expérience ───────────────────────────────────────────────────────────────
 \sectiongap
@@ -150,16 +150,6 @@ Ingénieur data construisant des pipelines automatisés pour déplacer des volum
 \sectiongap
 \section{Projets}
 % Généré automatiquement depuis src/data/projects.md (validated + done, score >= 7)
-\entry{\href{https://github.com/mylastresort/hypertube}{Hypertube Video Streaming Platform}}{2025-12-12}\\
-\subentry{Go, Next.js, PostgreSQL, Node.js, OAuth2, HLS}{}
-\begin{itemize}
-  \item Construction d'un backend Go scalable avec streaming HLS et gestion de cache optimisée pour une diffusion vidéo efficace.
-  \item Conception d'un schéma PostgreSQL avec optimisation des requêtes et pool de connexions pour améliorer les performances d'accès aux données.
-  \item Pilotage de la livraison Agile avec 3 développeurs via planification de sprints et daily stand-ups.
-\end{itemize}
-
-\vspace{0.10em}\entrygap
-
 \entry{\href{https://music-room.samytamim.com/}{Music Room}}{2026-12-18}\\
 \subentry{TypeScript, NestJS, React Native, PostgreSQL, WebSockets, Docker, k6}{}
 \begin{itemize}
@@ -175,6 +165,16 @@ Ingénieur data construisant des pipelines automatisés pour déplacer des volum
   \item Implémentation d'un superviseur de processus démarrant les tâches comme processus enfants, suivant l'état vivant/mort et redémarrant selon des politiques configurables (always, never, sorties inattendues uniquement).
   \item Configuration rechargée à chaud via SIGHUP, appliquant les changements de programmes sans perturber les processus non concernés.
   \item Extension du cœur client/serveur Go avec une file interne traitant plus de 1,000 tâches asynchrones/min, files dead-letter et reprises automatiques, livrée via Docker Compose avec tests CI.
+\end{itemize}
+
+\vspace{0.10em}\entrygap
+
+\entry{\href{https://github.com/mylastresort/hypertube}{Hypertube Video Streaming Platform}}{2025-12-12}\\
+\subentry{Go, Next.js, PostgreSQL, Node.js, OAuth2, HLS}{}
+\begin{itemize}
+  \item Construction d'un backend Go scalable avec streaming HLS et gestion de cache optimisée pour une diffusion vidéo efficace.
+  \item Conception d'un schéma PostgreSQL avec optimisation des requêtes et pool de connexions pour améliorer les performances d'accès aux données.
+  \item Pilotage de la livraison Agile avec 3 développeurs via planification de sprints et daily stand-ups.
 \end{itemize}
 
 \sectiongap

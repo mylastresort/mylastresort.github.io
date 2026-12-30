@@ -70,7 +70,7 @@
 % get more generous line spacing instead of a blank band at the bottom. The
 % stretchable gaps spread the remaining slack evenly across the page; they
 % collapse on dense resumes so the one-page rule holds.
-\newcommand{\resumeLead}{1.005}
+\newcommand{\resumeLead}{1.022}
 \newif\ifresumestretch
 \resumestretchtrue
 \AtBeginDocument{\renewcommand{\baselinestretch}{\resumeLead}\selectfont}
@@ -115,7 +115,7 @@
 % ── Summary ──────────────────────────────────────────────────────────────────
 \sectiongap
 \section{Professional Summary}
-NLP specialist building language systems end to end: tweet sentiment classification beating 0.832 accuracy with bag-of-words/TF-IDF and n-gram pipelines, BERT/RNN/LSTM intent classifiers for chatbots with fallback handling, and retrieval-augmented generation with BM25 re-ranking over vector indexes. Strong grounding in classical NLP (stemming, lemmatization, word2vec, cosine similarity) bridging into modern transformer and LLM workflows.
+Engineer with hands-on classical NLP project work: tweet sentiment classification using bag-of-words, TF-IDF, stemming, lemmatization and n-grams reaching at least 0.832 accuracy, plus word2vec and cosine-similarity exploration. Grounded in classical text vectorization rather than production NLP or transformer systems.
 
 % ── Work Experience ──────────────────────────────────────────────────────────
 \sectiongap
@@ -157,20 +157,20 @@ NLP specialist building language systems end to end: tweet sentiment classificat
 \sectiongap
 \section{Projects}
 % Auto-generated from src/data/projects.md (validated + done, score >= 7)
-\entry{\href{https://github.com/mylastresort/tweets}{Tweets Sentiment Analysis}}{2025-12-30}\\
-\subentry{Python, NLTK, scikit-learn, pandas, NumPy}{}
-\begin{itemize}
-  \item Vectorized tweets via bag-of-words and TFIDF with stemming, lemmatization, stop-word removal, and n-grams.
-  \item Found the top-10 most similar tweet pairs per preprocessing variant using cosine similarity.
-\end{itemize}
-
-\vspace{0.40em}\entrygap
-
 \entry{\href{https://github.com/mylastresort/myspotify}{Myspotify}}{2026-08-18}\\
 \subentry{Python, pandas, NumPy, scikit-learn, gensim (word2vec)}{}
 \begin{itemize}
   \item Built non-personalized top-250 overall and top-100-per-genre track charts from play-count data.
   \item Created 50-track themed collections using keyword matching, word2vec similarity, and classification.
+\end{itemize}
+
+\vspace{0.40em}\entrygap
+
+\entry{\href{https://github.com/mylastresort/tweets}{Tweets Sentiment Analysis}}{2025-12-30}\\
+\subentry{Python, NLTK, scikit-learn, pandas, NumPy}{}
+\begin{itemize}
+  \item Vectorized tweets via bag-of-words and TFIDF with stemming, lemmatization, stop-word removal, and n-grams.
+  \item Found the top-10 most similar tweet pairs per preprocessing variant using cosine similarity.
 \end{itemize}
 
 \vspace{0.40em}\entrygap
